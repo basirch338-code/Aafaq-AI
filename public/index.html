@@ -155,4 +155,420 @@
       .cards-grid { grid-template-columns:repeat(3,1fr); }
     }
   </style>
-</head>
+</head> <body>
+  <div class="app-shell">
+    <aside class="desktop-sidebar">
+      <div class="brand-lockup">
+        <div class="brand-logo"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#000000" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.2"/><path d="M25.18 12.14 A21 21 0 1 0 51.86 38.82 A19.2 19.2 0 1 1 25.18 12.14 Z" fill="#ffffff"/><polygon points="42,17 43.18,20.38 46.76,20.45 43.9,22.62 44.94,26.05 42,24 39.06,26.05 40.1,22.62 37.24,20.45 40.82,20.38" fill="#ffffff"/></svg></div>
+        <div><div class="brand-name">AAFAQ AI <span class="badge-v">1.1</span></div><div class="brand-tag">Intelligence Beyond Horizons.</div></div>
+      </div>
+      <nav class="sidebar-nav" id="desktopNav">
+        <button class="nav-item active" data-nav="home">🏠 Home</button>
+        <button class="nav-item" data-nav="chat">💬 AI Chat</button>
+        <button class="nav-item" data-nav="music">🎵 Music & Vocal Studio</button>
+        <button class="nav-item" data-nav="research">🔬 Research Mode</button>
+        <button class="nav-item" data-nav="civilization">🛰️ Future Civilization</button>
+        <button class="nav-item" data-nav="knowledge">📚 Knowledge Library</button>
+        <button class="nav-item" data-nav="development">🛡️ AI Development</button>
+        <button class="nav-item" data-nav="settings">⚙️ Settings & Themes</button>
+        <button class="nav-item" data-nav="about">ℹ️ About Aafaq AI</button>
+      </nav>
+      <div class="sidebar-footer"><div id="serverStatusPill" class="status-pill">Checking AI Engine...</div></div>
+    </aside>
+
+    <div class="main-area">
+      <header class="mobile-topbar">
+        <div class="topbar-left" data-nav-trigger="home" role="button" tabindex="0">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#000000" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4"/><path d="M25.18 12.14 A21 21 0 1 0 51.86 38.82 A19.2 19.2 0 1 1 25.18 12.14 Z" fill="#ffffff"/><polygon points="42,17 43.18,20.38 46.76,20.45 43.9,22.62 44.94,26.05 42,24 39.06,26.05 40.1,22.62 37.24,20.45 40.82,20.38" fill="#ffffff"/></svg>
+          <div><div class="topbar-title">AAFAQ AI <span class="badge-v">1.1</span></div><div class="topbar-sub">Intelligence Beyond Horizons.</div></div>
+        </div>
+        <div class="topbar-actions">
+          <span id="mobileStatusDot" class="status-dot"></span>
+          <button class="icon-btn" id="quickThemeBtn" title="Change Color Theme">🎨</button>
+          <button class="icon-btn" id="openSettingsBtn" title="Settings">⚙️</button>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <section id="page-home" class="page active">
+          <div class="hero-card">
+            <div class="hero-logo-wrap"><svg class="hero-svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#000000" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="32" cy="32" r="27" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.7"/><path d="M25.18 12.14 A21 21 0 1 0 51.86 38.82 A19.2 19.2 0 1 1 25.18 12.14 Z" fill="#ffffff"/><polygon points="42,17 43.18,20.38 46.76,20.45 43.9,22.62 44.94,26.05 42,24 39.06,26.05 40.1,22.62 37.24,20.45 40.82,20.38" fill="#ffffff"/></svg></div>
+            <h1>AAFAQ AI</h1>
+            <p class="hero-tagline">Intelligence Beyond Horizons.</p>
+            <p class="hero-welcome">"Hello! I am Aafaq AI. I am here to help you explore knowledge, science, music, technology, and new possibilities."</p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" id="homeStartChatBtn">✨ Start New Chat</button>
+              <button class="btn btn-secondary" data-nav-trigger="music">🎵 Music Studio</button>
+              <button class="btn btn-outline" data-nav-trigger="settings">🎨 Themes</button>
+            </div>
+            <div class="language-chips"><span class="lang-chip">🌍 100+ Languages</span><span class="lang-chip">اردو</span><span class="lang-chip">Roman Urdu</span><span class="lang-chip">پنجابی</span><span class="lang-chip">سنڌي</span><span class="lang-chip">پښتو</span><span class="lang-chip">العربية</span><span class="lang-chip">हिन्दी</span><span class="lang-chip">English</span></div>
+          </div>
+          <div id="limitedModeBanner" class="alert-banner hidden"><strong>Limited Testing Mode:</strong> Server <code>GEMINI_API_KEY</code> not configured.</div>
+          <div class="home-section"><div class="section-header"><h2>Recent Conversations</h2><button class="link-btn" data-nav-trigger="chat">Open Chat →</button></div><div id="homeRecentChats" class="recent-list"></div></div>
+          <div class="cards-grid">
+            <article class="feature-card"><div class="card-icon">🎵</div><h3>Music & Vocal Studio</h3><p>Lyrics, Raag/Taal, Sur/Pitch meter & audio clip coaching.</p><button class="btn btn-sm btn-secondary" data-nav-trigger="music">Open Music Studio</button></article>
+            <article class="feature-card"><div class="card-icon">🔬</div><h3>Science & Technology</h3><p>8-step scientific reasoning across physics, math & AI.</p><button class="btn btn-sm btn-secondary" data-nav-trigger="research">Open Research</button></article>
+            <article class="feature-card"><div class="card-icon">🤖</div><h3>Robotics Research</h3><p>Autonomous systems & human-supervised engineering.</p><button class="btn btn-sm btn-secondary" id="homeRoboticsBtn">Explore Robotics</button></article>
+            <article class="feature-card"><div class="card-icon">🛰️</div><h3>Space Exploration</h3><p>Rotating habitats, artificial gravity & life support.</p><button class="btn btn-sm btn-secondary" data-nav-trigger="civilization">Future Civilization</button></article>
+          </div>
+        </section>
+
+        <section id="page-chat" class="page page-chat-layout">
+          <div class="chat-toolbar">
+            <div class="chat-toolbar-left">
+              <button class="btn btn-xs btn-secondary" id="toggleHistoryBtn">☰ History</button>
+              <select id="chatModeSelect" class="mode-select"><option value="general">General</option><option value="music">🎵 Music</option><option value="research">🔬 Research</option><option value="civilization">🛰️ Space</option><option value="development">🛡️ Dev</option></select>
+              <select id="chatLangSelect" class="mode-select"><option value="auto">🌍 Auto Lang</option><option value="Urdu">اردو</option><option value="Roman Urdu">Roman Urdu</option><option value="English">English</option><option value="Hindi">हिन्दी</option><option value="Punjabi">پنجابی</option><option value="Sindhi">سنڌي</option><option value="Pashto">پښتو</option><option value="Arabic">العربية</option><option value="Persian">فارسی</option><option value="Turkish">Türkçe</option><option value="Spanish">Español</option></select>
+            </div>
+            <div class="chat-toolbar-right"><button class="btn btn-xs btn-outline" id="newChatBtn">+ New</button><button class="btn btn-xs btn-outline" id="clearChatBtn">Clear</button><button class="btn btn-xs btn-outline" id="exportChatBtn">Export</button></div>
+          </div>
+          <div class="chat-meta-bar"><span id="activeChatTitle">New Conversation</span><span id="sessionQuotaInfo">Free Tier · 0 tokens</span></div>
+          <div class="chat-body-wrap">
+            <aside id="chatHistoryDrawer" class="history-drawer hidden">
+              <div class="drawer-header"><strong>Conversations</strong><div class="drawer-actions"><button class="btn btn-xs btn-danger" id="clearAllChatsBtn">Clear All</button><button class="btn btn-xs btn-outline" id="closeHistoryBtn">✕</button></div></div>
+              <p class="storage-note">Stored locally in this browser.</p><div id="chatHistoryList"></div>
+            </aside>
+            <div id="chatMessages" class="chat-messages"></div>
+          </div>
+          <div class="chat-status-strip">
+            <label class="toggle-inline"><input type="checkbox" id="useKnowledgeToggle" checked /><span>Knowledge notes (<span id="knowledgeCountInline">0</span>)</span></label>
+            <div class="stream-controls"><button class="btn btn-xs btn-danger hidden" id="stopGenBtn">⏹ Stop</button><button class="btn btn-xs btn-secondary hidden" id="retryBtn">↻ Retry</button></div>
+          </div>
+          <div id="attachPreview" class="attach-preview hidden"><span id="attachNameText">📎 File</span><button type="button" class="btn btn-xs btn-danger" id="removeAttachBtn">✕</button></div>
+          <input type="file" id="chatFileInput" class="hidden" accept="image/jpeg,image/png,image/webp,audio/*,application/pdf,text/plain,text/csv,.md" />
+          <form id="chatForm" class="chat-input-bar">
+            <button type="button" id="attachFileBtn" class="icon-btn" title="Upload File">📎</button>
+            <button type="button" id="recordAudioBtn" class="icon-btn" title="Record Singing/Voice">🔴</button>
+            <button type="button" id="voiceInputBtn" class="icon-btn" title="Speech to Text">🎙️</button>
+            <textarea id="chatInput" rows="1" placeholder="Ask in ANY language..." maxlength="4000"></textarea>
+            <button type="button" id="clearInputBtn" class="icon-btn">✕</button>
+            <button type="submit" id="sendBtn" class="btn btn-primary btn-send">Send</button>
+          </form>
+        </section>
+
+        <section id="page-music" class="page">
+          <div class="page-head"><h2>🎵 Music & Vocal Studio (Free)</h2><p>Lyrics, Raag/Taal, browser Sur/Pitch meter & vocal clip feedback.</p></div>
+          <div class="panel">
+            <h3>1. Live Free Sur / Pitch Detector</h3>
+            <div class="form-row"><label for="saBaseSelect">Base Note ("Sa")</label><select id="saBaseSelect" class="input-field"><option value="261.63">C4 (261.6 Hz)</option><option value="277.18">C#4 (277.2 Hz)</option><option value="293.66">D4 (293.7 Hz)</option><option value="220.00">A3 (220.0 Hz)</option><option value="196.00">G3 (196.0 Hz)</option></select></div>
+            <div class="pitch-box"><div class="pitch-note" id="pitchNoteVal">—</div><div class="pitch-sargam" id="pitchSargamVal">Tap Start and sing</div><div class="pitch-hz" id="pitchHzVal">0.0 Hz · 0 cents</div></div>
+            <div class="btn-row"><button class="btn btn-primary btn-sm" id="togglePitchBtn">🎙️ Start Sur Meter</button><button class="btn btn-secondary btn-sm" id="sendPitchToAiBtn">Ask AI About My Sur</button></div>
+            <p class="tiny-note" style="margin-top:8px">Honest note: Browser meter measures Hz; AI listening gives general coaching, not a human music ustad.</p>
+          </div>
+          <div class="panel"><h3>2. Songwriting & Lyrics</h3><div class="form-row"><textarea id="lyricsTopicInput" class="input-field" rows="2" placeholder="Write a song or paste lyrics for feedback..."></textarea></div><button class="btn btn-primary" id="launchLyricsBtn">Open in Music Chat →</button></div>
+          <div class="chip-grid" id="musicStartersGrid"></div>
+        </section>
+
+        <section id="page-research" class="page">
+          <div class="page-head"><h2>🔬 Science & Research Mode</h2><p>8-step scientific reasoning. Never fabricates citations.</p></div>
+          <div class="panel"><div class="form-row"><select id="researchFieldSelect" class="input-field"><option>Physics</option><option>Mathematics</option><option>Astronomy & Space</option><option>Computer Science & AI</option><option>Robotics</option><option>Engineering</option><option>Energy Systems</option></select></div><div class="form-row"><textarea id="researchProblemInput" class="input-field" rows="3" placeholder="Describe your scientific question..."></textarea></div><button class="btn btn-primary" id="launchResearchBtn">Launch 8-Step Analysis →</button></div>
+          <div class="chip-grid" id="researchTopicsGrid"></div>
+        </section>
+
+        <section id="page-civilization" class="page">
+          <div class="page-head"><h2>🛰️ Future Civilization Research</h2><p>Staged engineering milestones for space habitats.</p></div>
+          <div class="panel"><div id="civilizationTopicsGrid" class="topic-cards-grid"></div></div>
+        </section>
+
+        <section id="page-knowledge" class="page">
+          <div class="page-head"><h2>📚 Knowledge Library</h2><p>Local notes (does NOT train the AI neural network).</p></div>
+          <div class="panel"><div class="form-row"><input id="noteTitleInput" class="input-field" type="text" placeholder="Note title..." maxlength="120"/></div><div class="form-row"><select id="noteTagSelect" class="input-field"><option>Science & Physics</option><option>Music & Lyrics</option><option>Robotics & AI</option><option>Space Civilization</option></select></div><div class="form-row"><textarea id="noteContentInput" class="input-field" rows="3" placeholder="Note content..."></textarea></div><button class="btn btn-primary" id="saveNoteBtn">Save Approved Note</button></div>
+          <div class="panel"><div class="section-header"><h3>Saved Notes</h3><button class="btn btn-xs btn-secondary" id="analyzeKnowledgeBtn">✨ Ask AI Directions</button></div><input id="knowledgeSearchInput" class="input-field search-box" type="search" placeholder="Search notes..."/><div id="knowledgeList"></div></div>
+        </section>
+
+        <section id="page-development" class="page">
+          <div class="page-head"><h2>🛡️ AI Development & Human Permissions</h2><p>Strict human authority. No autonomous code, model, or billing changes.</p></div>
+          <div class="panel"><div class="section-header"><h3>Update Proposals</h3><button class="btn btn-xs btn-secondary" id="draftProposalAiBtn">✨ Draft Proposal</button></div><div id="proposalsList"></div></div>
+        </section>
+
+        <section id="page-settings" class="page">
+          <div class="page-head"><h2>⚙️ Settings & Color Themes</h2></div>
+          <div class="panel">
+            <h3>🎨 Choose App Color Theme</h3>
+            <div class="theme-grid" id="themePickerGrid">
+              <button class="theme-btn" data-pick-theme="midnight"><span class="swatch" style="background:linear-gradient(135deg,#070e20,#22d3ee)"></span>Midnight Blue</button>
+              <button class="theme-btn" data-pick-theme="mono"><span class="swatch" style="background:linear-gradient(135deg,#000000,#ffffff)"></span>Black & White</button>
+              <button class="theme-btn" data-pick-theme="pakistan"><span class="swatch" style="background:linear-gradient(135deg,#041c12,#fbbf24)"></span>Pakistani Green</button>
+              <button class="theme-btn" data-pick-theme="purple"><span class="swatch" style="background:linear-gradient(135deg,#130829,#e879f9)"></span>Royal Purple</button>
+              <button class="theme-btn" data-pick-theme="crimson"><span class="swatch" style="background:linear-gradient(135deg,#1c080d,#fb923c)"></span>Solar Crimson</button>
+              <button class="theme-btn" data-pick-theme="light"><span class="swatch" style="background:linear-gradient(135deg,#ffffff,#2563eb)"></span>Daylight White</button>
+            </div>
+          </div>
+          <div class="panel"><h3>Server AI Status</h3><div id="settingsServerBox" class="status-box">Checking...</div><button class="btn btn-sm btn-outline" id="recheckHealthBtn">↻ Re-check</button></div>
+          <div class="panel"><h3>Free-First Usage</h3><div class="stats-row"><div class="stat-box"><div class="stat-label">Prompt</div><div class="stat-val" id="statPromptTokens">0</div></div><div class="stat-box"><div class="stat-label">Output</div><div class="stat-val" id="statOutputTokens">0</div></div><div class="stat-box"><div class="stat-label">Spend</div><div class="stat-val">$0.00</div></div></div></div>
+          <div class="panel">
+            <div class="form-row"><label for="defaultModeSelect">Default Mode</label><select id="defaultModeSelect" class="input-field"><option value="general">General</option><option value="music">Music Studio</option><option value="research">Research Mode</option><option value="civilization">Future Civilization</option></select></div>
+            <div class="btn-row"><button class="btn btn-sm btn-outline" id="exportAllDataBtn">Export JSON</button><button class="btn btn-sm btn-danger" id="wipeLocalDataBtn">Clear Local Data</button></div>
+          </div>
+        </section>
+
+        <section id="page-about" class="page">
+          <div class="page-head"><h2>ℹ️ About Aafaq AI 1.1</h2><p>Intelligence Beyond Horizons.</p></div>
+          <div class="panel"><p>Aafaq AI helps humanity with science, music, robotics, and space research under human authority. Supports 100+ languages and file/audio analysis on free tier; image generation requires paid billing and is not active.</p></div>
+        </section>
+      </main>
+
+      <nav class="mobile-bottom-nav">
+        <button class="bnav-btn active" data-nav="home"><span>🏠</span><small>Home</small></button>
+        <button class="bnav-btn" data-nav="chat"><span>💬</span><small>Chat</small></button>
+        <button class="bnav-btn" data-nav="music"><span>🎵</span><small>Music</small></button>
+        <button class="bnav-btn" data-nav="research"><span>🔬</span><small>Research</small></button>
+        <button class="bnav-btn" id="openMoreMenuBtn"><span>☰</span><small>More</small></button>
+      </nav>
+    </div>
+  </div>
+
+  <div id="moreSheetBackdrop" class="sheet-backdrop hidden"><div class="more-sheet"><div class="sheet-handle"></div><h3>Explore Aafaq AI</h3><div class="sheet-grid"><button class="sheet-item" data-nav="civilization">🛰️ Future Civilization</button><button class="sheet-item" data-nav="knowledge">📚 Knowledge Library</button><button class="sheet-item" data-nav="development">🛡️ AI Development</button><button class="sheet-item" data-nav="settings">🎨 Themes & Settings</button><button class="sheet-item" data-nav="about">ℹ️ About</button></div><button class="btn btn-outline btn-full" id="closeMoreMenuBtn">Close</button></div></div>
+  <div id="toast" class="toast hidden"></div><script>
+    const STORAGE_KEYS = { chats:"aafaq_chats_v1", activeChatId:"aafaq_active_chat_v1", knowledge:"aafaq_knowledge_v1", proposals:"aafaq_proposals_v1", settings:"aafaq_settings_v1", usage:"aafaq_session_usage_v1" };
+    const THEMES = ["midnight","mono","pakistan","purple","crimson","light"];
+    const MUSIC_STARTERS = [
+      { title:"Write Lyrics", prompt:"Write original song lyrics (verse + chorus) in Urdu and English mix about chasing stars." },
+      { title:"Ghazal & Behr", prompt:"Explain Qafiya, Radeef, and Behr in Urdu poetry simply." },
+      { title:"Raag & Sur", prompt:"Explain Raag Yaman and how beginners practice Sa Re Ga Ma Pa Dha Ni." },
+      { title:"Feedback on Lyrics", prompt:"I will paste my lyrics next—give me honest rhythm and imagery feedback." }
+    ];
+    const RESEARCH_STARTERS = [
+      { title:"Physics", prompt:"Explain orbital delta-v requirements from LEO to lunar orbit." },
+      { title:"Mathematics", prompt:"Explain PID control equations simply step by step." },
+      { title:"Robotics", prompt:"Compare legged robots vs wheeled rovers on rough terrain." },
+      { title:"Energy Systems", prompt:"Compare solar panels vs thermal systems for space power." }
+    ];
+    const CIVILIZATION_TOPICS = [
+      { title:"Artificial Gravity", desc:"Radius vs RPM limits" }, { title:"Rotating Habitats", desc:"O'Neill & Stanford torus" },
+      { title:"Space Stations", desc:"Modular orbital habitats" }, { title:"Solar Energy", desc:"Space solar power" },
+      { title:"Robotic Construction", desc:"Supervised assembly" }, { title:"Space Mining", desc:"Regolith & asteroids" },
+      { title:"Radiation Shielding", desc:"GCR tradeoffs" }, { title:"Water & Oxygen", desc:"Closed-loop life support" }
+    ];
+    const DEFAULT_PROPOSALS = [{ id:"prop-v1-1", change:"Music Studio, 100+ Languages, Themes & File Upload (v1.1)", reason:"Global multilingual & creative support on free tier.", estimatedCost:"$0.00 (Free Tier).", status:"approved" }];
+    const state = { currentPage:"home", chats:[], activeChatId:null, knowledge:[], proposals:[], settings:{defaultMode:"general",language:"auto",theme:"midnight"}, usage:{promptTokens:0,outputTokens:0}, isStreaming:false, abortController:null, pendingAttachment:null, mediaRecorder:null, recordedChunks:[], pitchRunning:false, pitchCtx:null, pitchStream:null, pitchRaf:null, lastDetectedSur:"" };
+
+    function loadJson(k,f){ try{const r=localStorage.getItem(k);return r?JSON.parse(r):f;}catch{return f;} }
+    function saveJson(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch{showToast("Storage full.");} }
+    function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+    function formatMessageSafe(t){
+      let h=escapeHtml(t||"").replace(/```([\s\S]*?)```/g,(_,c)=>`<pre><code>${c.trim()}</code></pre>`).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+      h=h.replace(/https:\/\/[^\s<)]+/g,(u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">${u}</a>`);
+      return h.replace(/\n/g,"<br>");
+    }
+    function showToast(m){ const e=document.getElementById("toast"); e.textContent=m; e.classList.remove("hidden"); clearTimeout(showToast._t); showToast._t=setTimeout(()=>e.classList.add("hidden"),2600); }
+    function applyTheme(t){
+      const theme = THEMES.includes(t) ? t : "midnight";
+      state.settings.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      saveJson(STORAGE_KEYS.settings, state.settings);
+      document.querySelectorAll("[data-pick-theme]").forEach(b=>b.classList.toggle("active", b.dataset.pickTheme===theme));
+    }
+    function navigateTo(p){
+      state.currentPage=p; document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+      document.getElementById("page-"+p)?.classList.add("active");
+      document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===p));
+      document.getElementById("moreSheetBackdrop").classList.add("hidden");
+      if(p==="home")renderHome(); if(p==="chat")renderChat(); if(p==="knowledge")renderKnowledge(); if(p==="development")renderProposals(); if(p==="settings")renderSettings();
+    }
+    function createNewChat(mode=state.settings.defaultMode||"general",title="New Conversation"){
+      const c={id:"chat-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),title,mode,updatedAt:Date.now(),messages:[]};
+      state.chats.unshift(c); state.activeChatId=c.id; saveJson(STORAGE_KEYS.chats,state.chats); saveJson(STORAGE_KEYS.activeChatId,c.id); return c;
+    }
+    function getActiveChat(){ let c=state.chats.find(x=>x.id===state.activeChatId); if(!c){c=state.chats[0]||createNewChat(); state.activeChatId=c.id; saveJson(STORAGE_KEYS.activeChatId,c.id);} return c; }
+    function renderHome(){
+      const box=document.getElementById("homeRecentChats"), rec=state.chats.filter(c=>c.messages.length>0).slice(0,4);
+      if(!rec.length){box.innerHTML=`<div class="panel muted">No conversations yet. Tap Start New Chat!</div>`;return;}
+      box.innerHTML=rec.map(c=>`<div class="recent-item" data-open-chat="${escapeHtml(c.id)}"><div><strong>${escapeHtml(c.title)}</strong><div><small>${escapeHtml(c.mode.toUpperCase())} · ${c.messages.length} msgs</small></div></div><span>→</span></div>`).join("");
+      box.querySelectorAll("[data-open-chat]").forEach(e=>e.addEventListener("click",()=>{state.activeChatId=e.dataset.openChat;saveJson(STORAGE_KEYS.activeChatId,state.activeChatId);navigateTo("chat");}));
+    }
+    function renderChat(){
+      const chat=getActiveChat();
+      document.getElementById("activeChatTitle").textContent=chat.title;
+      document.getElementById("chatModeSelect").value=chat.mode||"general";
+      document.getElementById("chatLangSelect").value=state.settings.language||"auto";
+      document.getElementById("knowledgeCountInline").textContent=String(state.knowledge.length);
+      document.getElementById("sessionQuotaInfo").textContent="Free Tier · "+(state.usage.promptTokens+state.usage.outputTokens).toLocaleString()+" tokens";
+      const box=document.getElementById("chatMessages");
+      if(!chat.messages.length){ box.innerHTML=`<div class="msg-row model"><div class="msg-bubble"><strong>Aafaq AI</strong><br>Ask in <strong>any world language</strong>, or attach a file/audio using 📎 / 🔴!</div></div>`; }
+      else {
+        box.innerHTML=chat.messages.map((m,i)=>`<div class="msg-row ${m.role==="user"?"user":"model"}"><div class="msg-bubble ${m.isError?"error-bubble":""}">${m.attachmentName?`<div class="msg-attach-badge">📎 ${escapeHtml(m.attachmentName)}</div><br>`:""}${formatMessageSafe(m.text)}${m.streaming?'<span class="typing-dots"></span>':""}</div>${!m.streaming?`<div class="msg-actions"><button class="msg-action-btn" data-copy="${i}">Copy</button><button class="msg-action-btn" data-spk="${i}">🔊 Listen</button>${m.role!=="user"&&!m.isError?`<button class="msg-action-btn" data-sav="${i}">Save Note</button>`:""}</div>`:""}</div>`).join("");
+        box.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(chat.messages[+b.dataset.copy].text);showToast("Copied.");}catch{showToast("Failed.");}}));
+        box.querySelectorAll("[data-spk]").forEach(b=>b.addEventListener("click",()=>{if(!("speechSynthesis"in window))return showToast("Not supported.");window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(chat.messages[+b.dataset.spk].text.slice(0,1500)));}));
+        box.querySelectorAll("[data-sav]").forEach(b=>b.addEventListener("click",()=>{const m=chat.messages[+b.dataset.sav];state.knowledge.unshift({id:"n-"+Date.now(),title:"Saved: "+chat.title.slice(0,40),tag:"Science & Physics",content:m.text.slice(0,1200)});saveJson(STORAGE_KEYS.knowledge,state.knowledge);showToast("Saved Note.");}));
+      }
+      box.scrollTop=box.scrollHeight;
+      const hl=document.getElementById("chatHistoryList");
+      hl.innerHTML=state.chats.map(c=>`<div class="history-item ${c.id===state.activeChatId?"active":""}"><div class="history-item-title" data-sel="${escapeHtml(c.id)}">${escapeHtml(c.title)}</div><div class="history-item-btns"><button class="btn btn-xs btn-outline" data-ren="${escapeHtml(c.id)}">Rename</button><button class="btn btn-xs btn-danger" data-del="${escapeHtml(c.id)}">Delete</button></div></div>`).join("");
+      hl.querySelectorAll("[data-sel]").forEach(e=>e.addEventListener("click",()=>{state.activeChatId=e.dataset.sel;saveJson(STORAGE_KEYS.activeChatId,state.activeChatId);document.getElementById("chatHistoryDrawer").classList.add("hidden");renderChat();}));
+      hl.querySelectorAll("[data-ren]").forEach(e=>e.addEventListener("click",()=>{const c=state.chats.find(x=>x.id===e.dataset.ren);const n=prompt("Title:",c?.title||"");if(c&&n?.trim()){c.title=n.trim().slice(0,60);saveJson(STORAGE_KEYS.chats,state.chats);renderChat();}}));
+      hl.querySelectorAll("[data-del]").forEach(e=>e.addEventListener("click",()=>{state.chats=state.chats.filter(x=>x.id!==e.dataset.del);if(state.activeChatId===e.dataset.del)state.activeChatId=state.chats[0]?.id||null;saveJson(STORAGE_KEYS.chats,state.chats);renderChat();}));
+    }
+    function setAttachment(a){ state.pendingAttachment=a; const b=document.getElementById("attachPreview"); if(a){document.getElementById("attachNameText").textContent="📎 "+a.name;b.classList.remove("hidden");}else b.classList.add("hidden"); }
+    async function sendMessage(textOver=null,forcedMode=null){
+      if(state.isStreaming)return; const inp=document.getElementById("chatInput"); let txt=(textOver!==null?textOver:inp.value).trim();
+      const att=textOver===null?state.pendingAttachment:null; if(!txt&&att)txt="Please analyze this uploaded file."; if(!txt)return;
+      const chat=getActiveChat(); if(forcedMode)chat.mode=forcedMode;
+      if(!chat.messages.length&&chat.title==="New Conversation")chat.title=txt.slice(0,40);
+      if(chat.messages.at(-1)?.isError)chat.messages.pop();
+      if(textOver===null){inp.value="";inp.style.height="auto";setAttachment(null);}
+      const last=chat.messages.at(-1); if(!last||last.role!=="user"||last.text!==txt||att)chat.messages.push({role:"user",text:txt,attachmentName:att?.name||null});
+      const aiMsg={role:"model",text:"",streaming:true,isError:false}; chat.messages.push(aiMsg); saveJson(STORAGE_KEYS.chats,state.chats);
+      state.isStreaming=true; state.abortController=new AbortController();
+      document.getElementById("stopGenBtn").classList.remove("hidden"); document.getElementById("retryBtn").classList.add("hidden"); document.getElementById("sendBtn").disabled=true; renderChat();
+      const kCtx=document.getElementById("useKnowledgeToggle").checked&&state.knowledge.length?state.knowledge.slice(0,8).map(n=>`[${n.tag}] ${n.title}: ${n.content}`).join("\n"):"";
+      const msgs=chat.messages.slice(0,-1).filter(m=>!m.isError&&m.text.trim()).map(m=>({role:m.role,text:m.text}));
+      try{
+        const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs,mode:chat.mode,language:state.settings.language||"auto",knowledgeContext:kCtx,attachment:att}),signal:state.abortController.signal});
+        if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||"Error "+res.status);}
+        const r=res.body.getReader(), d=new TextDecoder(); let buf="";
+        while(true){
+          const{value,done}=await r.read(); if(done)break; buf+=d.decode(value,{stream:true}); const evts=buf.split("\n\n"); buf=evts.pop()||"";
+          for(const ev of evts){
+            const ln=ev.split("\n").find(l=>l.startsWith("data: ")); if(!ln)continue; const data=JSON.parse(ln.slice(6));
+            if(data.type==="chunk"&&data.text){aiMsg.text+=data.text;renderChat();}
+            else if(data.type==="usage"){state.usage.promptTokens+=data.promptTokens||0;state.usage.outputTokens+=data.outputTokens||0;saveJson(STORAGE_KEYS.usage,state.usage);}
+            else if(data.type==="error")throw new Error(data.message||"AI Error");
+          }
+        }
+        if(!aiMsg.text.trim()){aiMsg.text="No response. Tap Retry.";aiMsg.isError=true;document.getElementById("retryBtn").classList.remove("hidden");}
+      }catch(err){
+        if(err.name==="AbortError")aiMsg.text=(aiMsg.text||"")+"\n[Stopped]";
+        else{aiMsg.text="⚠️ "+(err.message||"Failed");aiMsg.isError=true;document.getElementById("retryBtn").classList.remove("hidden");}
+      }finally{
+        aiMsg.streaming=false;state.isStreaming=false;state.abortController=null;
+        document.getElementById("stopGenBtn").classList.add("hidden");document.getElementById("sendBtn").disabled=false;saveJson(STORAGE_KEYS.chats,state.chats);renderChat();
+      }
+    }
+    const WNOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"], SARGAM=["Sa","Komal Re","Re","Komal Ga","Ga","Ma","Tivra Ma","Pa","Komal Dha","Dha","Komal Ni","Ni"];
+    function autoCorrelate(b,sr){
+      let rms=0; for(let i=0;i<b.length;i++)rms+=b[i]*b[i]; if(Math.sqrt(rms/b.length)<0.015)return -1;
+      let r1=0,r2=b.length-1; for(let i=0;i<b.length/2;i++)if(Math.abs(b[i])<0.2){r1=i;break;} for(let i=1;i<b.length/2;i++)if(Math.abs(b[b.length-i])<0.2){r2=b.length-i;break;}
+      const s=b.slice(r1,r2),c=new Array(s.length).fill(0); for(let i=0;i<s.length;i++)for(let j=0;j<s.length-i;j++)c[i]+=s[j]*s[j+i];
+      let d=0;while(c[d]>c[d+1])d++; let mv=-1,mp=-1; for(let i=d;i<s.length;i++)if(c[i]>mv){mv=c[i];mp=i;}
+      const f=mp>0?sr/mp:-1; return f>=65&&f<=1100?f:-1;
+    }
+    async function togglePitch(){
+      const btn=document.getElementById("togglePitchBtn");
+      if(state.pitchRunning){state.pitchRunning=false;cancelAnimationFrame(state.pitchRaf);state.pitchStream?.getTracks().forEach(t=>t.stop());state.pitchCtx?.close();btn.textContent="🎙️ Start Sur Meter";return;}
+      try{
+        const st=await navigator.mediaDevices.getUserMedia({audio:true}), ctx=new(window.AudioContext||window.webkitAudioContext)(), an=ctx.createAnalyser();
+        an.fftSize=2048; ctx.createMediaStreamSource(st).connect(an); const buf=new Float32Array(2048);
+        state.pitchStream=st;state.pitchCtx=ctx;state.pitchRunning=true;btn.textContent="⏹ Stop Sur Meter";
+        const loop=()=>{
+          if(!state.pitchRunning)return; an.getFloatTimeDomainData(buf); const f=autoCorrelate(buf,ctx.sampleRate);
+          if(f>0){
+            const me=12*Math.log2(f/440)+69,m=Math.round(me),ct=Math.round((me-m)*100),wn=WNOTES[((m%12)+12)%12]+(Math.floor(m/12)-1);
+            const sa=+document.getElementById("saBaseSelect").value||261.63, sg=SARGAM[((Math.round(12*Math.log2(f/sa))%12)+12)%12];
+            document.getElementById("pitchNoteVal").textContent=wn; document.getElementById("pitchSargamVal").textContent="Sur: "+sg;
+            document.getElementById("pitchHzVal").textContent=`${f.toFixed(1)} Hz · ${ct>=0?"+":""}${ct} cents`;
+            state.lastDetectedSur=`${wn} (${sg}, ${f.toFixed(1)} Hz)`;
+          }
+          state.pitchRaf=requestAnimationFrame(loop);
+        }; loop();
+      }catch{showToast("Mic permission denied.");}
+    }
+    function renderKnowledge(){
+      const q=(document.getElementById("knowledgeSearchInput").value||"").toLowerCase(), l=document.getElementById("knowledgeList");
+      const fl=state.knowledge.filter(n=>!q||n.title.toLowerCase().includes(q)||n.content.toLowerCase().includes(q));
+      l.innerHTML=fl.length?fl.map(n=>`<div class="knowledge-card"><span class="tag-pill">${escapeHtml(n.tag)}</span><h4>${escapeHtml(n.title)}</h4><p class="muted">${formatMessageSafe(n.content)}</p><div class="btn-row"><button class="btn btn-xs btn-secondary" data-an="${escapeHtml(n.id)}">Discuss</button><button class="btn btn-xs btn-danger" data-dn="${escapeHtml(n.id)}">Delete</button></div></div>`).join(""):`<p class="muted">No notes yet.</p>`;
+      l.querySelectorAll("[data-an]").forEach(b=>b.addEventListener("click",()=>{const n=state.knowledge.find(x=>x.id===b.dataset.an);createNewChat("research",n.title);navigateTo("chat");sendMessage(n.title+": "+n.content,"research");}));
+      l.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{state.knowledge=state.knowledge.filter(x=>x.id!==b.dataset.dn);saveJson(STORAGE_KEYS.knowledge,state.knowledge);renderKnowledge();}));
+    }
+    function renderProposals(){
+      const c=document.getElementById("proposalsList");
+      c.innerHTML=state.proposals.map(p=>`<div class="proposal-card"><div class="section-header"><strong>${escapeHtml(p.change)}</strong><span>${escapeHtml(p.status.toUpperCase())}</span></div><div class="proposal-field"><strong>Reason:</strong> ${escapeHtml(p.reason)}</div><div class="proposal-field"><strong>Cost:</strong> ${escapeHtml(p.estimatedCost)}</div><div class="proposal-actions"><button class="btn btn-xs btn-success" data-ap="${escapeHtml(p.id)}">✓ Approve</button><button class="btn btn-xs btn-danger" data-rj="${escapeHtml(p.id)}">✕ Reject</button></div></div>`).join("");
+      c.querySelectorAll("[data-ap]").forEach(b=>b.addEventListener("click",()=>{state.proposals.find(x=>x.id===b.dataset.ap).status="approved";saveJson(STORAGE_KEYS.proposals,state.proposals);renderProposals();}));
+      c.querySelectorAll("[data-rj]").forEach(b=>b.addEventListener("click",()=>{state.proposals.find(x=>x.id===b.dataset.rj).status="rejected";saveJson(STORAGE_KEYS.proposals,state.proposals);renderProposals();}));
+    }
+    async function checkServerHealth(){
+      const p=document.getElementById("serverStatusPill"), d=document.getElementById("mobileStatusDot"), b=document.getElementById("limitedModeBanner"), s=document.getElementById("settingsServerBox");
+      try{
+        const data=await (await fetch("/api/health")).json();
+        if(data.aiConfigured){p.textContent="🟢 Gemini Connected";d.className="status-dot connected";b.classList.add("hidden");s.innerHTML="<strong>Connected:</strong> "+escapeHtml(data.message);}
+        else{p.textContent="🟡 Limited Mode";d.className="status-dot limited";b.classList.remove("hidden");s.textContent=data.message;}
+      }catch{p.textContent="🔴 Unreachable";s.textContent="Could not reach /api/health.";}
+    }
+    function renderSettings(){
+      document.getElementById("defaultModeSelect").value=state.settings.defaultMode||"general";
+      document.getElementById("statPromptTokens").textContent=state.usage.promptTokens.toLocaleString();
+      document.getElementById("statOutputTokens").textContent=state.usage.outputTokens.toLocaleString();
+      applyTheme(state.settings.theme||"midnight");
+    }
+    function init(){
+      state.chats=loadJson(STORAGE_KEYS.chats,[]); state.activeChatId=loadJson(STORAGE_KEYS.activeChatId,null);
+      state.knowledge=loadJson(STORAGE_KEYS.knowledge,[]); state.proposals=loadJson(STORAGE_KEYS.proposals,DEFAULT_PROPOSALS);
+      state.settings=loadJson(STORAGE_KEYS.settings,{defaultMode:"general",language:"auto",theme:"midnight"});
+      state.usage=loadJson(STORAGE_KEYS.usage,{promptTokens:0,outputTokens:0});
+      applyTheme(state.settings.theme||"midnight");
+
+      document.getElementById("quickThemeBtn").addEventListener("click",()=>{
+        const idx = (THEMES.indexOf(state.settings.theme) + 1) % THEMES.length;
+        applyTheme(THEMES[idx]);
+        showToast("Theme: " + THEMES[idx].toUpperCase());
+      });
+      document.querySelectorAll("[data-pick-theme]").forEach(b=>b.addEventListener("click",()=>{applyTheme(b.dataset.pickTheme);showToast("Theme applied!");}));
+
+      document.querySelectorAll("[data-nav],[data-nav-trigger]").forEach(e=>e.addEventListener("click",()=>navigateTo(e.dataset.nav||e.dataset.navTrigger)));
+      document.getElementById("openSettingsBtn").addEventListener("click",()=>navigateTo("settings"));
+      document.getElementById("openMoreMenuBtn").addEventListener("click",()=>document.getElementById("moreSheetBackdrop").classList.remove("hidden"));
+      document.getElementById("closeMoreMenuBtn").addEventListener("click",()=>document.getElementById("moreSheetBackdrop").classList.add("hidden"));
+      document.getElementById("homeStartChatBtn").addEventListener("click",()=>{createNewChat(state.settings.defaultMode);navigateTo("chat");});
+      document.getElementById("homeRoboticsBtn").addEventListener("click",()=>{createNewChat("civilization","Robotics");navigateTo("chat");sendMessage("Explain robotics engineering stages.","civilization");});
+      document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();sendMessage();});
+      const ci=document.getElementById("chatInput");
+      ci.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
+      document.getElementById("clearInputBtn").addEventListener("click",()=>{ci.value="";});
+      document.getElementById("stopGenBtn").addEventListener("click",()=>state.abortController?.abort());
+      document.getElementById("retryBtn").addEventListener("click",()=>{const u=[...getActiveChat().messages].reverse().find(m=>m.role==="user");if(u)sendMessage(u.text);});
+      document.getElementById("chatModeSelect").addEventListener("change",e=>{getActiveChat().mode=e.target.value;saveJson(STORAGE_KEYS.chats,state.chats);});
+      document.getElementById("chatLangSelect").addEventListener("change",e=>{state.settings.language=e.target.value;saveJson(STORAGE_KEYS.settings,state.settings);});
+      document.getElementById("newChatBtn").addEventListener("click",()=>{createNewChat(state.settings.defaultMode);renderChat();});
+      document.getElementById("clearChatBtn").addEventListener("click",()=>{getActiveChat().messages=[];saveJson(STORAGE_KEYS.chats,state.chats);renderChat();});
+      document.getElementById("exportChatBtn").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(getActiveChat(),null,2)],{type:"application/json"}));a.download="aafaq_chat.json";a.click();});
+      document.getElementById("toggleHistoryBtn").addEventListener("click",()=>document.getElementById("chatHistoryDrawer").classList.toggle("hidden"));
+      document.getElementById("closeHistoryBtn").addEventListener("click",()=>document.getElementById("chatHistoryDrawer").classList.add("hidden"));
+      document.getElementById("clearAllChatsBtn").addEventListener("click",()=>{if(confirm("Delete all?")){state.chats=[];createNewChat();renderChat();}});
+
+      const fi=document.getElementById("chatFileInput");
+      document.getElementById("attachFileBtn").addEventListener("click",()=>fi.click());
+      document.getElementById("removeAttachBtn").addEventListener("click",()=>setAttachment(null));
+      fi.addEventListener("change",()=>{const f=fi.files?.[0];fi.value="";if(!f)return;if(f.size>2500000)return showToast("Max 2.5 MB.");const r=new FileReader();r.onload=()=>{setAttachment({name:f.name,mimeType:f.type||"application/octet-stream",data:String(r.result).split(",")[1]});showToast("Attached: "+f.name);};r.readAsDataURL(f);});
+
+      const rb=document.getElementById("recordAudioBtn");
+      rb.addEventListener("click",async()=>{
+        if(state.mediaRecorder?.state==="recording"){state.mediaRecorder.stop();rb.classList.remove("recording");return;}
+        try{
+          const st=await navigator.mediaDevices.getUserMedia({audio:true}), rec=new MediaRecorder(st); state.recordedChunks=[];
+          rec.ondataavailable=e=>{if(e.data.size>0)state.recordedChunks.push(e.data);};
+          rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(state.recordedChunks,{type:rec.mimeType||"audio/webm"});if(b.size>2500000)return showToast("Too long.");const r=new FileReader();r.onload=()=>{setAttachment({name:"voice_clip.webm",mimeType:(rec.mimeType||"audio/webm").split(";")[0],data:String(r.result).split(",")[1]});showToast("Clip ready! Tap Send.");};r.readAsDataURL(b);};
+          state.mediaRecorder=rec;rec.start();rb.classList.add("recording");showToast("Recording... tap 🔴 to stop.");
+        }catch{showToast("Mic unavailable.");}
+      });
+
+      const vb=document.getElementById("voiceInputBtn"), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){vb.style.opacity="0.45";vb.addEventListener("click",()=>showToast("Use 🔴 to record voice.")); }
+      else{const r=new SR();r.onresult=e=>{ci.value=(ci.value+" "+(e.results?.[0]?.[0]?.transcript||"")).trim();};vb.addEventListener("click",()=>{try{r.start();showToast("Listening...");}catch{}});}
+
+      document.getElementById("togglePitchBtn").addEventListener("click",togglePitch);
+      document.getElementById("sendPitchToAiBtn").addEventListener("click",()=>{createNewChat("music","Sur Practice");navigateTo("chat");sendMessage("My live meter showed "+(state.lastDetectedSur||"Sargam practice")+". Tips?","music");});
+      document.getElementById("launchLyricsBtn").addEventListener("click",()=>{const v=document.getElementById("lyricsTopicInput").value.trim();if(!v)return;document.getElementById("lyricsTopicInput").value="";createNewChat("music","Lyrics");navigateTo("chat");sendMessage(v,"music");});
+      document.getElementById("musicStartersGrid").innerHTML=MUSIC_STARTERS.map((t,i)=>`<button class="topic-chip-btn" data-ms="${i}"><span>${escapeHtml(t.title)}</span><small>Music Studio</small></button>`).join("");
+      document.querySelectorAll("[data-ms]").forEach(b=>b.addEventListener("click",()=>{const x=MUSIC_STARTERS[+b.dataset.ms];createNewChat("music",x.title);navigateTo("chat");sendMessage(x.prompt,"music");}));
+
+      document.getElementById("researchTopicsGrid").innerHTML=RESEARCH_STARTERS.map((t,i)=>`<button class="topic-chip-btn" data-rs="${i}"><span>${escapeHtml(t.title)}</span><small>8-step</small></button>`).join("");
+      document.querySelectorAll("[data-rs]").forEach(b=>b.addEventListener("click",()=>{const x=RESEARCH_STARTERS[+b.dataset.rs];createNewChat("research",x.title);navigateTo("chat");sendMessage(x.prompt,"research");}));
+      document.getElementById("launchResearchBtn").addEventListener("click",()=>{const f=document.getElementById("researchFieldSelect").value,p=document.getElementById("researchProblemInput").value.trim();if(!p)return;document.getElementById("researchProblemInput").value="";createNewChat("research",f);navigateTo("chat");sendMessage(f+": "+p,"research");});
+
+      document.getElementById("civilizationTopicsGrid").innerHTML=CIVILIZATION_TOPICS.map((t,i)=>`<button class="topic-chip-btn" data-cv="${i}"><span>${escapeHtml(t.title)}</span><small>${escapeHtml(t.desc)}</small></button>`).join("");
+      document.querySelectorAll("[data-cv]").forEach(b=>b.addEventListener("click",()=>{const x=CIVILIZATION_TOPICS[+b.dataset.cv];createNewChat("civilization",x.title);navigateTo("chat");sendMessage("Research "+x.title+" in space engineering stages.","civilization");}));
+
+      document.getElementById("saveNoteBtn").addEventListener("click",()=>{const t=document.getElementById("noteTitleInput").value.trim(),c=document.getElementById("noteContentInput").value.trim();if(!t||!c)return;state.knowledge.unshift({id:"n-"+Date.now(),title:t,tag:document.getElementById("noteTagSelect").value,content:c});saveJson(STORAGE_KEYS.knowledge,state.knowledge);document.getElementById("noteTitleInput").value="";document.getElementById("noteContentInput").value="";renderKnowledge();showToast("Saved.");});
+      document.getElementById("knowledgeSearchInput").addEventListener("input",renderKnowledge);
+      document.getElementById("analyzeKnowledgeBtn").addEventListener("click",()=>{if(!state.knowledge.length)return;createNewChat("research","Knowledge");navigateTo("chat");sendMessage(state.knowledge.slice(0,5).map(n=>n.title+": "+n.content).join("\n"),"research");});
+      document.getElementById("draftProposalAiBtn").addEventListener("click",()=>{createNewChat("development","Proposal");navigateTo("chat");sendMessage("Suggest one $0 v1.2 improvement with benefits, risks, and testing.","development");});
+      document.getElementById("recheckHealthBtn").addEventListener("click",checkServerHealth);
+      document.getElementById("defaultModeSelect").addEventListener("change",e=>{state.settings.defaultMode=e.target.value;saveJson(STORAGE_KEYS.settings,state.settings);});
+      document.getElementById("exportAllDataBtn").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));a.download="aafaq-backup.json";a.click();});
+      document.getElementById("wipeLocalDataBtn").addEventListener("click",()=>{if(confirm("Erase all?")){Object.values(STORAGE_KEYS).forEach(k=>localStorage.removeItem(k));location.reload();}});
+      renderHome(); checkServerHealth();
+    }
+    init();
+  </script>
+</body>
+</html>
