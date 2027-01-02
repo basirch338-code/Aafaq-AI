@@ -1,150 +1,590 @@
-AAFAQ AI 1.0
-Intelligence Beyond Horizons.
-🏠 Home 💬 AI Chat 🔬 Research Mode 🛰️ Future Civilization 📚 Knowledge Library 🛡️ AI Development ⚙️ Settings ℹ️ About Aafaq AI
-Checking AI Engine...
-AAFAQ AI 1.0
-Intelligence Beyond Horizons.
-⚙️
-AAFAQ AI
-Intelligence Beyond Horizons.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a18" />
+  <title>Aafaq AI — Intelligence Beyond Horizons</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23000000'/%3E%3Cpath d='M25.18 12.14A21 21 0 1 0 51.86 38.82A19.2 19.2 0 1 1 25.18 12.14Z' fill='%23ffffff'/%3E%3Cpolygon points='42,17 43.18,20.38 46.76,20.45 43.9,22.62 44.94,26.05 42,24 39.06,26.05 40.1,22.62 37.24,20.45 40.82,20.38' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root { --bg-black:#03060f; --bg-navy:#070e20; --bg-card:#0c1631; --bg-elevated:#112046; --border:rgba(59,130,246,0.24); --border-strong:rgba(34,211,238,0.45); --text-main:#edf4ff; --text-muted:#98aecf; --blue:#2563eb; --cyan:#22d3ee; --cyan-soft:rgba(34,211,238,0.14); --danger:#ef4444; --success:#10b981; --warn:#f59e0b; --radius:16px; --bnav-h:64px; --topbar-h:58px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html,body { height:100%; background:radial-gradient(circle at top right,#0d1d42 0%,var(--bg-navy) 45%,var(--bg-black) 100%); color:var(--text-main); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.55; }
+    button,input,select,textarea { font:inherit; color:inherit; }
+    code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.88em; background:rgba(37,99,235,0.2); padding:0.1rem 0.35rem; border-radius:6px; color:var(--cyan); }
+    .hidden { display:none !important; }
+    .app-shell { display:flex; min-height:100dvh; width:100%; }
+    .desktop-sidebar { display:none; }
+    .main-area { flex:1; display:flex; flex-direction:column; min-width:0; min-height:100dvh; }
+    .mobile-topbar { position:sticky; top:0; z-index:20; height:var(--topbar-h); display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:rgba(5,10,24,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .topbar-left { display:flex; align-items:center; gap:10px; cursor:pointer; }
+    .topbar-title { font-weight:700; font-size:0.98rem; letter-spacing:0.04em; }
+    .topbar-sub { font-size:0.72rem; color:var(--cyan); }
+    .badge-v { font-size:0.7rem; background:var(--cyan-soft); color:var(--cyan); border:1px solid var(--border-strong); padding:1px 6px; border-radius:999px; }
+    .topbar-actions { display:flex; align-items:center; gap:8px; }
+    .status-dot { width:10px; height:10px; border-radius:50%; background:var(--warn); }
+    .status-dot.connected { background:var(--success); box-shadow:0 0 8px var(--success); }
+    .status-dot.limited { background:var(--warn); }
+    .page-container { flex:1; padding:14px 14px calc(var(--bnav-h) + 18px); max-width:980px; width:100%; margin:0 auto; }
+    .page { display:none; }
+    .page.active { display:block; }
+    .page-head { margin-bottom:14px; }
+    .page-head h2 { font-size:1.35rem; color:#fff; }
+    .page-head p { font-size:0.9rem; color:var(--text-muted); }
+    .hero-card { background:linear-gradient(155deg,rgba(17,32,70,0.95),rgba(7,14,32,0.98)); border:1px solid var(--border-strong); border-radius:22px; padding:22px 18px; text-align:center; box-shadow:0 12px 32px rgba(0,0,0,0.45); margin-bottom:16px; }
+    .hero-svg { width:74px; height:74px; margin-bottom:8px; filter:drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+    .hero-card h1 { font-size:1.75rem; letter-spacing:0.08em; background:linear-gradient(90deg,#ffffff,var(--cyan)); -webkit-background-clip:text; color:transparent; }
+    .hero-tagline { color:var(--cyan); font-weight:600; font-size:0.95rem; margin-bottom:10px; }
+    .hero-welcome { color:var(--text-main); font-size:0.95rem; max-width:600px; margin:0 auto 16px; }
+    .hero-cta-row { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .language-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    .lang-chip { font-size:0.74rem; padding:3px 9px; border-radius:999px; background:rgba(37,99,235,0.16); border:1px solid var(--border); color:var(--text-muted); }
+    .panel,.feature-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:15px; margin-bottom:14px; }
+    .panel h3,.feature-card h3 { font-size:1.04rem; margin-bottom:8px; color:#fff; }
+    .cards-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    .card-icon { font-size:1.5rem; margin-bottom:6px; }
+    .feature-card p { font-size:0.88rem; color:var(--text-muted); margin-bottom:12px; }
+    .alert-banner,.info-callout { background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45); color:#fde68a; padding:12px 14px; border-radius:14px; font-size:0.87rem; margin-bottom:14px; }
+    .info-callout { background:rgba(34,211,238,0.08); border-color:var(--border-strong); color:var(--text-main); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:none; border-radius:12px; padding:10px 16px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:0.5; cursor:not-allowed; }
+    .btn-primary { background:linear-gradient(135deg,var(--blue),#0891b2); color:#fff; }
+    .btn-secondary { background:rgba(37,99,235,0.22); border:1px solid var(--border-strong); color:var(--cyan); }
+    .btn-outline { background:transparent; border:1px solid var(--border); color:var(--text-main); }
+    .btn-danger { background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.55); color:#fca5a5; }
+    .btn-success { background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.55); color:#6ee7b7; }
+    .btn-sm { padding:8px 12px; font-size:0.85rem; }
+    .btn-xs { padding:5px 10px; font-size:0.78rem; border-radius:9px; }
+    .btn-full { width:100%; margin-top:10px; }
+    .icon-btn { background:rgba(17,32,70,0.7); border:1px solid var(--border); border-radius:10px; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; }
+    .icon-btn.recording { background:rgba(239,68,68,0.35); border-color:var(--danger); }
+    .link-btn { background:none; border:none; color:var(--cyan); font-size:0.86rem; cursor:pointer; }
+    .input-field,.mode-select { width:100%; background:var(--bg-black); border:1px solid var(--border); border-radius:11px; padding:10px 12px; color:var(--text-main); outline:none; }
+    .form-row { margin-bottom:11px; }
+    .form-row label { display:block; font-size:0.83rem; color:var(--text-muted); margin-bottom:4px; }
+    .section-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+    .recent-list { display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+    .recent-item { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+    .recent-item small { color:var(--text-muted); font-size:0.76rem; }
+    .page-chat-layout.active { display:flex; flex-direction:column; height:calc(100dvh - var(--topbar-h) - var(--bnav-h) - 18px); }
+    .chat-toolbar { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+    .chat-toolbar-left,.chat-toolbar-right { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .mode-select { width:auto; padding:5px 7px; font-size:0.78rem; }
+    .chat-meta-bar { display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:var(--text-muted); padding-bottom:5px; border-bottom:1px solid var(--border); }
+    .chat-body-wrap { position:relative; flex:1; min-height:0; display:flex; overflow:hidden; }
+    .history-drawer { position:absolute; inset:0 auto 0 0; width:min(300px,88%); z-index:15; background:var(--bg-navy); border-right:1px solid var(--border-strong); padding:12px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; }
+    .drawer-header { display:flex; justify-content:space-between; align-items:center; }
+    .drawer-actions { display:flex; gap:6px; }
+    .storage-note { font-size:0.75rem; color:var(--text-muted); }
+    .history-item { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:8px; margin-bottom:6px; }
+    .history-item.active { border-color:var(--cyan); }
+    .history-item-title { font-size:0.85rem; font-weight:600; cursor:pointer; margin-bottom:4px; }
+    .history-item-btns { display:flex; gap:6px; }
+    .chat-messages { flex:1; overflow-y:auto; padding:12px 4px; display:flex; flex-direction:column; gap:12px; }
+    .msg-row { display:flex; flex-direction:column; max-width:90%; }
+    .msg-row.user { align-self:flex-end; align-items:flex-end; }
+    .msg-row.model { align-self:flex-start; align-items:flex-start; }
+    .msg-bubble { padding:11px 14px; border-radius:18px; font-size:0.94rem; word-wrap:break-word; overflow-wrap:anywhere; }
+    .msg-row.user .msg-bubble { background:linear-gradient(135deg,var(--blue),#1d4ed8); color:#fff; border-bottom-right-radius:4px; }
+    .msg-row.model .msg-bubble { background:var(--bg-card); border:1px solid var(--border); color:var(--text-main); border-bottom-left-radius:4px; }
+    .msg-bubble.error-bubble { border-color:rgba(239,68,68,0.55); background:rgba(239,68,68,0.12); color:#fecaca; }
+    .msg-bubble pre { background:var(--bg-black); border:1px solid var(--border); padding:10px; border-radius:10px; overflow-x:auto; margin:8px 0; font-size:0.82rem; }
+    .msg-attach-badge { display:inline-block; font-size:0.74rem; padding:2px 8px; border-radius:8px; background:rgba(255,255,255,0.16); margin-bottom:5px; }
+    .msg-actions { display:flex; gap:10px; margin-top:4px; }
+    .msg-action-btn { background:none; border:none; color:var(--text-muted); font-size:0.74rem; cursor:pointer; }
+    .typing-dots::after { content:" ●●●"; color:var(--cyan); }
+    .chat-status-strip { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:4px 0; font-size:0.75rem; color:var(--text-muted); }
+    .toggle-inline { display:flex; align-items:center; gap:6px; cursor:pointer; }
+    .stream-controls { display:flex; gap:6px; }
+    .attach-preview { display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(34,211,238,0.1); border:1px solid var(--border-strong); border-radius:10px; padding:6px 10px; font-size:0.78rem; margin-bottom:6px; }
+    .chat-input-bar { display:flex; align-items:flex-end; gap:5px; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:6px; }
+    .chat-input-bar textarea { flex:1; background:transparent; border:none; outline:none; resize:none; max-height:110px; padding:7px 4px; font-size:0.94rem; }
+    .btn-send { padding:8px 12px; border-radius:11px; }
+    .pitch-box { background:var(--bg-black); border:1px solid var(--border-strong); border-radius:14px; padding:14px; text-align:center; margin:10px 0; }
+    .pitch-note { font-size:2rem; font-weight:800; color:var(--cyan); }
+    .pitch-sargam { font-size:1.15rem; font-weight:700; color:#fff; margin:4px 0; }
+    .pitch-hz { font-size:0.85rem; color:var(--text-muted); }
+    .framework-list,.clean-list { padding-left:18px; font-size:0.9rem; color:var(--text-muted); }
+    .framework-list li,.clean-list li { margin-bottom:5px; }
+    .chip-grid,.topic-cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+    .topic-chip-btn { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:10px; text-align:left; cursor:pointer; font-size:0.85rem; }
+    .topic-chip-btn span { display:block; color:var(--cyan); font-weight:600; margin-bottom:3px; }
+    .topic-chip-btn small { color:var(--text-muted); font-size:0.76rem; }
+    .search-box { margin-bottom:10px; }
+    .knowledge-card,.proposal-card { background:var(--bg-black); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; }
+    .tag-pill { display:inline-block; font-size:0.72rem; padding:2px 8px; border-radius:999px; background:var(--cyan-soft); color:var(--cyan); margin-bottom:6px; }
+    .proposal-field { font-size:0.85rem; margin-bottom:5px; color:var(--text-muted); }
+    .proposal-field strong { color:var(--text-main); }
+    .proposal-actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+    .governance-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    .panel-danger-border { border-color:rgba(239,68,68,0.45); }
+    .roadmap-item { padding:8px 0; border-bottom:1px solid var(--border); font-size:0.87rem; color:var(--text-muted); }
+    .badge-roadmap,.badge-later { font-size:0.72rem; padding:2px 7px; border-radius:6px; background:rgba(59,130,246,0.22); color:var(--cyan); margin-right:6px; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
+    .stat-box { background:var(--bg-black); border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center; }
+    .stat-label { font-size:0.72rem; color:var(--text-muted); }
+    .stat-val { font-size:1.05rem; font-weight:700; color:var(--cyan); }
+    .tiny-note,.muted { font-size:0.84rem; color:var(--text-muted); }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .status-box { background:var(--bg-black); border:1px solid var(--border); padding:10px 12px; border-radius:10px; font-size:0.86rem; margin-bottom:10px; }
+    .mobile-bottom-nav { position:fixed; bottom:0; left:0; right:0; height:var(--bnav-h); z-index:25; display:grid; grid-template-columns:repeat(5,1fr); background:rgba(5,10,24,0.96); backdrop-filter:blur(12px); border-top:1px solid var(--border); }
+    .bnav-btn { background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; cursor:pointer; font-size:1.05rem; }
+    .bnav-btn small { font-size:0.68rem; }
+    .bnav-btn.active { color:var(--cyan); }
+    .sheet-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:40; display:flex; align-items:flex-end; }
+    .more-sheet { width:100%; background:var(--bg-navy); border-top:1px solid var(--border-strong); border-radius:20px 20px 0 0; padding:14px 16px 24px; }
+    .sheet-handle { width:40px; height:4px; border-radius:99px; background:var(--border-strong); margin:0 auto 12px; }
+    .sheet-grid { display:grid; grid-template-columns:1fr; gap:8px; margin:12px 0; }
+    .sheet-item { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:left; cursor:pointer; }
+    .toast { position:fixed; bottom:calc(var(--bnav-h) + 14px); left:50%; transform:translateX(-50%); background:var(--bg-elevated); border:1px solid var(--cyan); color:#fff; padding:8px 16px; border-radius:999px; font-size:0.84rem; z-index:50; }
+    @media (min-width:900px) {
+      .mobile-topbar,.mobile-bottom-nav { display:none; }
+      .desktop-sidebar { display:flex; flex-direction:column; width:260px; flex-shrink:0; background:rgba(5,10,24,0.94); border-right:1px solid var(--border); padding:18px 14px; }
+      .brand-lockup { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+      .brand-logo svg { width:44px; height:44px; }
+      .brand-name { font-weight:700; font-size:1rem; }
+      .brand-tag { font-size:0.74rem; color:var(--cyan); }
+      .sidebar-nav { display:flex; flex-direction:column; gap:5px; flex:1; }
+      .nav-item { background:transparent; border:1px solid transparent; border-radius:11px; padding:9px 12px; text-align:left; color:var(--text-muted); cursor:pointer; }
+      .nav-item.active { background:rgba(37,99,235,0.22); border-color:var(--border-strong); color:var(--cyan); }
+      .status-pill { font-size:0.76rem; padding:8px 10px; border-radius:10px; border:1px solid var(--border); color:var(--text-muted); }
+      .page-container { padding:22px 26px; }
+      .page-chat-layout.active { height:calc(100dvh - 44px); }
+      .cards-grid { grid-template-columns:repeat(3,1fr); }
+      .governance-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head><body>
+  <div class="app-shell">
+    <aside class="desktop-sidebar" aria-label="Main Navigation">
+      <div class="brand-lockup">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#000000" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.2" />
+            <path d="M25.18 12.14 A21 21 0 1 0 51.86 38.82 A19.2 19.2 0 1 1 25.18 12.14 Z" fill="#ffffff" />
+            <polygon points="42,17 43.18,20.38 46.76,20.45 43.9,22.62 44.94,26.05 42,24 39.06,26.05 40.1,22.62 37.24,20.45 40.82,20.38" fill="#ffffff" />
+          </svg>
+        </div>
+        <div><div class="brand-name">AAFAQ AI <span class="badge-v">1.1</span></div><div class="brand-tag">Intelligence Beyond Horizons.</div></div>
+      </div>
+      <nav class="sidebar-nav" id="desktopNav">
+        <button class="nav-item active" data-nav="home">🏠 Home</button>
+        <button class="nav-item" data-nav="chat">💬 AI Chat</button>
+        <button class="nav-item" data-nav="music">🎵 Music & Vocal Studio</button>
+        <button class="nav-item" data-nav="research">🔬 Research Mode</button>
+        <button class="nav-item" data-nav="civilization">🛰️ Future Civilization</button>
+        <button class="nav-item" data-nav="knowledge">📚 Knowledge Library</button>
+        <button class="nav-item" data-nav="development">🛡️ AI Development</button>
+        <button class="nav-item" data-nav="settings">⚙️ Settings</button>
+        <button class="nav-item" data-nav="about">ℹ️ About Aafaq AI</button>
+      </nav>
+      <div class="sidebar-footer"><div id="serverStatusPill" class="status-pill">Checking AI Engine...</div></div>
+    </aside>
 
-"Hello! I am Aafaq AI. I am here to help you explore knowledge, science, technology, and new possibilities."
+    <div class="main-area">
+      <header class="mobile-topbar">
+        <div class="topbar-left" data-nav-trigger="home" role="button" tabindex="0">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#000000" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" />
+            <path d="M25.18 12.14 A21 21 0 1 0 51.86 38.82 A19.2 19.2 0 1 1 25.18 12.14 Z" fill="#ffffff" />
+            <polygon points="42,17 43.18,20.38 46.76,20.45 43.9,22.62 44.94,26.05 42,24 39.06,26.05 40.1,22.62 37.24,20.45 40.82,20.38" fill="#ffffff" />
+          </svg>
+          <div><div class="topbar-title">AAFAQ AI <span class="badge-v">1.1</span></div><div class="topbar-sub" id="topbarSubtitle">Intelligence Beyond Horizons.</div></div>
+        </div>
+        <div class="topbar-actions"><span id="mobileStatusDot" class="status-dot"></span><button class="icon-btn" id="openSettingsBtn">⚙️</button></div>
+      </header>
 
-✨ Start New Chat ⚙️ Settings
-English اردو (Urdu) Roman Urdu हिन्दी (Hindi)
-Limited Testing Mode: Server-side GEMINI_API_KEY is not configured yet. You can explore every page, save Knowledge notes, and test Human Approval controls—connect your free Gemini API key on the server to unlock live AI replies.
-Recent Conversations
-Open Chat →
-🔬
-Science and Technology
-Structured 8-step scientific reasoning across physics, mathematics, energy, and computer science.
+      <main class="page-container">
+        <section id="page-home" class="page active">
+          <div class="hero-card">
+            <div class="hero-logo-wrap">
+              <svg class="hero-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="#000000" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" />
+                <circle cx="32" cy="32" r="27" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.7" />
+                <path d="M25.18 12.14 A21 21 0 1 0 51.86 38.82 A19.2 19.2 0 1 1 25.18 12.14 Z" fill="#ffffff" />
+                <polygon points="42,17 43.18,20.38 46.76,20.45 43.9,22.62 44.94,26.05 42,24 39.06,26.05 40.1,22.62 37.24,20.45 40.82,20.38" fill="#ffffff" />
+              </svg>
+            </div>
+            <h1>AAFAQ AI</h1>
+            <p class="hero-tagline">Intelligence Beyond Horizons.</p>
+            <p class="hero-welcome">"Hello! I am Aafaq AI. I am here to help you explore knowledge, science, music, technology, and new possibilities."</p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" id="homeStartChatBtn">✨ Start New Chat</button>
+              <button class="btn btn-secondary" data-nav-trigger="music">🎵 Music Studio</button>
+              <button class="btn btn-outline" data-nav-trigger="settings">⚙️ Settings</button>
+            </div>
+            <div class="language-chips">
+              <span class="lang-chip">🌍 100+ Languages</span><span class="lang-chip">اردو</span><span class="lang-chip">Roman Urdu</span><span class="lang-chip">پنجابی</span><span class="lang-chip">سنڌي</span><span class="lang-chip">پښتو</span><span class="lang-chip">العربية</span><span class="lang-chip">हिन्दी</span><span class="lang-chip">English</span>
+            </div>
+          </div>
+          <div id="limitedModeBanner" class="alert-banner hidden"><strong>Limited Testing Mode:</strong> Server <code>GEMINI_API_KEY</code> is not configured yet.</div>
+          <div class="home-section"><div class="section-header"><h2>Recent Conversations</h2><button class="link-btn" data-nav-trigger="chat">Open Chat →</button></div><div id="homeRecentChats" class="recent-list"></div></div>
+          <div class="cards-grid">
+            <article class="feature-card"><div class="card-icon">🎵</div><h3>Music & Vocal Studio</h3><p>Lyrics, Raag/Taal, Sur/Pitch meter & audio clip coaching.</p><button class="btn btn-sm btn-secondary" data-nav-trigger="music">Open Music Studio</button></article>
+            <article class="feature-card"><div class="card-icon">🔬</div><h3>Science & Technology</h3><p>8-step scientific reasoning across physics, math & AI.</p><button class="btn btn-sm btn-secondary" data-nav-trigger="research">Open Research</button></article>
+            <article class="feature-card"><div class="card-icon">🤖</div><h3>Robotics Research</h3><p>Autonomous systems & human-supervised engineering.</p><button class="btn btn-sm btn-secondary" id="homeRoboticsBtn">Explore Robotics</button></article>
+            <article class="feature-card"><div class="card-icon">🛰️</div><h3>Space Exploration</h3><p>Rotating habitats, artificial gravity & life support.</p><button class="btn btn-sm btn-secondary" data-nav-trigger="civilization">Future Civilization</button></article>
+          </div>
+        </section>
 
-Open Research Mode
-🤖
-Robotics Research
-Explore autonomous systems, robotic construction, maintenance loops, and safe human-supervised engineering.
+        <section id="page-chat" class="page page-chat-layout">
+          <div class="chat-toolbar">
+            <div class="chat-toolbar-left">
+              <button class="btn btn-xs btn-secondary" id="toggleHistoryBtn">☰ History</button>
+              <select id="chatModeSelect" class="mode-select"><option value="general">General</option><option value="music">🎵 Music</option><option value="research">🔬 Research</option><option value="civilization">🛰️ Space</option><option value="development">🛡️ Dev</option></select>
+              <select id="chatLangSelect" class="mode-select"><option value="auto">🌍 Auto Lang</option><option value="Urdu">اردو</option><option value="Roman Urdu">Roman Urdu</option><option value="English">English</option><option value="Hindi">हिन्दी</option><option value="Punjabi">پنجابی</option><option value="Sindhi">سنڌي</option><option value="Pashto">پښتو</option><option value="Arabic">العربية</option><option value="Persian">فارسی</option><option value="Turkish">Türkçe</option><option value="Spanish">Español</option></select>
+            </div>
+            <div class="chat-toolbar-right"><button class="btn btn-xs btn-outline" id="newChatBtn">+ New</button><button class="btn btn-xs btn-outline" id="clearChatBtn">Clear</button><button class="btn btn-xs btn-outline" id="exportChatBtn">Export</button></div>
+          </div>
+          <div class="chat-meta-bar"><span id="activeChatTitle">New Conversation</span><span id="sessionQuotaInfo">Free Tier · 0 tokens</span></div>
+          <div class="chat-body-wrap">
+            <aside id="chatHistoryDrawer" class="history-drawer hidden">
+              <div class="drawer-header"><strong>Conversations</strong><div class="drawer-actions"><button class="btn btn-xs btn-danger" id="clearAllChatsBtn">Clear All</button><button class="btn btn-xs btn-outline" id="closeHistoryBtn">✕</button></div></div>
+              <p class="storage-note">Stored locally in this browser.</p>
+              <div id="chatHistoryList"></div>
+            </aside>
+            <div id="chatMessages" class="chat-messages"></div>
+          </div>
+          <div class="chat-status-strip">
+            <label class="toggle-inline"><input type="checkbox" id="useKnowledgeToggle" checked /><span>Knowledge notes (<span id="knowledgeCountInline">0</span>)</span></label>
+            <div class="stream-controls"><button class="btn btn-xs btn-danger hidden" id="stopGenBtn">⏹ Stop</button><button class="btn btn-xs btn-secondary hidden" id="retryBtn">↻ Retry</button></div>
+          </div>
+          <div id="attachPreview" class="attach-preview hidden"><span id="attachNameText">📎 File</span><button type="button" class="btn btn-xs btn-danger" id="removeAttachBtn">✕</button></div>
+          <input type="file" id="chatFileInput" class="hidden" accept="image/jpeg,image/png,image/webp,audio/*,application/pdf,text/plain,text/csv,.md" />
+          <form id="chatForm" class="chat-input-bar">
+            <button type="button" id="attachFileBtn" class="icon-btn" title="Upload File">📎</button>
+            <button type="button" id="recordAudioBtn" class="icon-btn" title="Record Singing/Voice">🔴</button>
+            <button type="button" id="voiceInputBtn" class="icon-btn" title="Speech to Text">🎙️</button>
+            <textarea id="chatInput" rows="1" placeholder="Ask in ANY language..." maxlength="4000"></textarea>
+            <button type="button" id="clearInputBtn" class="icon-btn">✕</button>
+            <button type="submit" id="sendBtn" class="btn btn-primary btn-send">Send</button>
+          </form>
+        </section>
 
-Explore Robotics
-🛰️
-Space Exploration
-Investigate rotating habitats, artificial gravity, radiation shielding, and closed-loop life support stages.
+        <section id="page-music" class="page">
+          <div class="page-head"><h2>🎵 Music & Vocal Studio (Free)</h2><p>Lyrics, Raag/Taal, browser Sur/Pitch meter & vocal clip feedback.</p></div>
+          <div class="panel">
+            <h3>1. Live Free Sur / Pitch Detector</h3>
+            <div class="form-row"><label for="saBaseSelect">Base Note ("Sa")</label><select id="saBaseSelect" class="input-field"><option value="261.63">C4 (261.6 Hz)</option><option value="277.18">C#4 (277.2 Hz)</option><option value="293.66">D4 (293.7 Hz)</option><option value="220.00">A3 (220.0 Hz)</option><option value="196.00">G3 (196.0 Hz)</option></select></div>
+            <div class="pitch-box"><div class="pitch-note" id="pitchNoteVal">—</div><div class="pitch-sargam" id="pitchSargamVal">Tap Start and sing</div><div class="pitch-hz" id="pitchHzVal">0.0 Hz · 0 cents</div></div>
+            <div class="btn-row"><button class="btn btn-primary btn-sm" id="togglePitchBtn">🎙️ Start Sur Meter</button><button class="btn btn-secondary btn-sm" id="sendPitchToAiBtn">Ask AI About My Sur</button></div>
+            <p class="tiny-note" style="margin-top:8px">Honest note: Browser meter measures Hz; AI listening gives general coaching, not a human music ustad.</p>
+          </div>
+          <div class="panel"><h3>2. Songwriting & Lyrics</h3><div class="form-row"><textarea id="lyricsTopicInput" class="input-field" rows="2" placeholder="Write a song or paste lyrics for feedback..."></textarea></div><button class="btn btn-primary" id="launchLyricsBtn">Open in Music Chat →</button></div>
+          <div class="chip-grid" id="musicStartersGrid"></div>
+        </section>
 
-Future Civilization
-☰ History 
-General Assistant
-+ New Clear Export
-New Conversation Free Tier · 0 tokens this session
-Conversations
-Clear All ✕
-Stored locally in this browser. Does not sync across devices and clears if browser data is wiped.
+        <section id="page-research" class="page">
+          <div class="page-head"><h2>🔬 Science & Research Mode</h2><p>8-step scientific reasoning. Never fabricates citations.</p></div>
+          <div class="panel">
+            <div class="form-row"><label for="researchFieldSelect">Field</label><select id="researchFieldSelect" class="input-field"><option>Physics</option><option>Mathematics</option><option>Astronomy & Space</option><option>Computer Science & AI</option><option>Robotics</option><option>Engineering</option><option>Energy Systems</option><option>Materials Science</option></select></div>
+            <div class="form-row"><textarea id="researchProblemInput" class="input-field" rows="3" placeholder="Describe your scientific question..."></textarea></div>
+            <button class="btn btn-primary" id="launchResearchBtn">Launch 8-Step Analysis →</button>
+          </div>
+          <div class="chip-grid" id="researchTopicsGrid"></div>
+        </section>
 
- Include Knowledge Library notes (0)
-⏹ Stop ↻ Retry
-🎙️ 
-Ask in English, Urdu, Roman Urdu, or Hindi...
- ✕ Send
-🔬 Science & Research Mode
-Structured 8-step scientific analysis. Distinguishes established facts from hypotheses and never fabricates citations.
+        <section id="page-civilization" class="page">
+          <div class="page-head"><h2>🛰️ Future Civilization Research</h2><p>Staged engineering milestones for space habitats.</p></div>
+          <div class="panel"><div id="civilizationTopicsGrid" class="topic-cards-grid"></div></div>
+        </section>
 
-Ask a Structured Research Question
-Scientific Discipline 
-Physics
-Problem or Hypothesis 
-e.g., How can small satellites manage thermal heat rejection in low Earth orbit without heavy active pumps?
-Launch 8-Step Research Analysis →
-8-Step Scientific Framework Used by Aafaq AI
-Explain the problem clearly
-Identify relevant scientific principles
-Break the problem into smaller parts
-Propose possible solutions
-Explain advantages and disadvantages
-Identify technical limitations
-Suggest experiments or simulations
-Clearly separate verified facts from hypotheses
-🛰️ Future Civilization Research
-Exploring long-term artificial space habitats through staged, realistic engineering milestones—never pretending hypothetical concepts are already operational.
+        <section id="page-knowledge" class="page">
+          <div class="page-head"><h2>📚 Knowledge Library</h2><p>Local notes (does NOT train the AI neural network).</p></div>
+          <div class="panel">
+            <div class="form-row"><input id="noteTitleInput" class="input-field" type="text" placeholder="Note title..." maxlength="120" /></div>
+            <div class="form-row"><select id="noteTagSelect" class="input-field"><option>Science & Physics</option><option>Music & Lyrics</option><option>Robotics & AI</option><option>Space Civilization</option><option>Open Question</option></select></div>
+            <div class="form-row"><textarea id="noteContentInput" class="input-field" rows="3" placeholder="Note content..."></textarea></div>
+            <button class="btn btn-primary" id="saveNoteBtn">Save Approved Note</button>
+          </div>
+          <div class="panel"><div class="section-header"><h3>Saved Notes</h3><button class="btn btn-xs btn-secondary" id="analyzeKnowledgeBtn">✨ Ask AI Directions</button></div><input id="knowledgeSearchInput" class="input-field search-box" type="search" placeholder="Search notes..." /><div id="knowledgeList"></div></div>
+        </section>
 
-Select a Space Civilization Research Domain
-Tap any domain to break the engineering challenge into achievable stages with Aafaq AI.
+        <section id="page-development" class="page">
+          <div class="page-head"><h2>🛡️ AI Development & Human Permissions</h2><p>Strict human authority. No autonomous code, model, or billing changes.</p></div>
+          <div class="panel"><div class="section-header"><h3>Update Proposals</h3><button class="btn btn-xs btn-secondary" id="draftProposalAiBtn">✨ Draft Proposal</button></div><div id="proposalsList"></div></div>
+        </section>
 
-📚 Knowledge Library
-Save approved project notes and research findings locally. Search, organize, and summarize discussions.
+        <section id="page-settings" class="page">
+          <div class="page-head"><h2>⚙️ Settings & Free-Tier Status</h2></div>
+          <div class="panel"><h3>Server AI Status</h3><div id="settingsServerBox" class="status-box">Checking...</div><button class="btn btn-sm btn-outline" id="recheckHealthBtn">↻ Re-check</button></div>
+          <div class="panel">
+            <h3>Free-First Usage</h3>
+            <div class="stats-row"><div class="stat-box"><div class="stat-label">Prompt</div><div class="stat-val" id="statPromptTokens">0</div></div><div class="stat-box"><div class="stat-label">Output</div><div class="stat-val" id="statOutputTokens">0</div></div><div class="stat-box"><div class="stat-label">Spend</div><div class="stat-val">$0.00</div></div></div>
+            <p class="tiny-note" id="estimatedPaidRef">Reference: ~$0.0000</p>
+          </div>
+          <div class="panel">
+            <div class="form-row"><label for="defaultModeSelect">Default Mode</label><select id="defaultModeSelect" class="input-field"><option value="general">General</option><option value="music">Music Studio</option><option value="research">Research Mode</option><option value="civilization">Future Civilization</option></select></div>
+            <div class="btn-row"><button class="btn btn-sm btn-outline" id="exportAllDataBtn">Export JSON</button><button class="btn btn-sm btn-danger" id="wipeLocalDataBtn">Clear Local Data</button></div>
+          </div>
+        </section>
 
-Important Clarification: Saving notes in the Knowledge Library stores your approved information in browser storage so Aafaq AI can reference it in your prompts. It does NOT train or modify the underlying AI neural network.
-Add New Research Note
-Topic / Title 
-e.g., Radiation Shielding Mass Tradeoffs
-Category 
-Science & Physics
-Approved Note Content 
-Write verified findings, goals, or unanswered questions...
-Save Approved Note
-Saved Notes & Research Gaps
-✨ Ask AI to Suggest Research Directions
-Search knowledge notes...
-🛡️ AI Development & Human Permissions
-Aafaq AI strictly operates under human authority. No code, model, permission, or billing change happens automatically.
+        <section id="page-about" class="page">
+          <div class="page-head"><h2>ℹ️ About Aafaq AI 1.1</h2><p>Intelligence Beyond Horizons.</p></div>
+          <div class="panel"><p>Aafaq AI helps humanity with science, music, robotics, and space research under human authority. Supports 100+ languages and file/audio analysis on free tier; image generation requires paid billing and is not active.</p></div>
+        </section>
+      </main>
 
-✅ Allowed Suggestions
-Analyze performance & spot errors
-Suggest new features & research ideas
-Draft proposed system instructions
-Prepare proposed software updates
-⛔ Strictly Forbidden Without Human Approval
-Modify production source code or deploy
-Replace the underlying AI model
-Alter security permissions or external access
-Purchase services or spend money
-Pending & Reviewed Update Proposals
-✨ Ask AI to Draft a Proposal
-Aafaq AI Version 1.0 stays unchanged in production unless you review, test, and explicitly approve a replacement.
+      <nav class="mobile-bottom-nav">
+        <button class="bnav-btn active" data-nav="home"><span>🏠</span><small>Home</small></button>
+        <button class="bnav-btn" data-nav="chat"><span>💬</span><small>Chat</small></button>
+        <button class="bnav-btn" data-nav="music"><span>🎵</span><small>Music</small></button>
+        <button class="bnav-btn" data-nav="research"><span>🔬</span><small>Research</small></button>
+        <button class="bnav-btn" id="openMoreMenuBtn"><span>☰</span><small>More</small></button>
+      </nav>
+    </div>
+  </div>
 
-Future Development Roadmap (Proposed — Not Yet Built)
-v1.1 Planned Improved conversation history, richer knowledge tagging, additional research templates.
-v1.2 Planned Enhanced voice interaction, document analysis, automated research summaries.
-v2.0 Planned Advanced research workflows, robotics simulation integrations, scientific calculators.
-v3.0 Planned Human-approved external tools, advanced engineering assistance, controlled multi-agent workflows.
-⚙️ Settings & Free-Tier Status
-Manage preferences, inspect server AI connectivity, and review privacy & storage behavior.
+  <div id="moreSheetBackdrop" class="sheet-backdrop hidden">
+    <div class="more-sheet">
+      <div class="sheet-handle"></div><h3>Explore Aafaq AI</h3>
+      <div class="sheet-grid">
+        <button class="sheet-item" data-nav="civilization">🛰️ Future Civilization</button>
+        <button class="sheet-item" data-nav="knowledge">📚 Knowledge Library</button>
+        <button class="sheet-item" data-nav="development">🛡️ AI Development</button>
+        <button class="sheet-item" data-nav="settings">⚙️ Settings</button>
+        <button class="sheet-item" data-nav="about">ℹ️ About</button>
+      </div>
+      <button class="btn btn-outline btn-full" id="closeMoreMenuBtn">Close</button>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div> <script>
+    const STORAGE_KEYS = { chats:"aafaq_chats_v1", activeChatId:"aafaq_active_chat_v1", knowledge:"aafaq_knowledge_v1", proposals:"aafaq_proposals_v1", settings:"aafaq_settings_v1", usage:"aafaq_session_usage_v1" };
+    const MUSIC_STARTERS = [
+      { title:"Write Lyrics", prompt:"Write original song lyrics (verse + chorus) in Urdu and English mix about chasing stars." },
+      { title:"Ghazal & Behr", prompt:"Explain Qafiya, Radeef, and Behr in Urdu poetry simply." },
+      { title:"Raag & Sur", prompt:"Explain Raag Yaman and how beginners should practice Sa Re Ga Ma Pa Dha Ni." },
+      { title:"Feedback on Lyrics", prompt:"I will paste my lyrics next—give me honest rhythm and imagery feedback." }
+    ];
+    const RESEARCH_STARTERS = [
+      { title:"Physics", prompt:"Explain orbital delta-v requirements from LEO to lunar orbit." },
+      { title:"Mathematics", prompt:"Explain PID control equations simply step by step." },
+      { title:"Robotics", prompt:"Compare legged robots vs wheeled rovers on rough terrain." },
+      { title:"Energy Systems", prompt:"Compare solar panels vs thermal systems for space power." }
+    ];
+    const CIVILIZATION_TOPICS = [
+      { title:"Artificial Gravity", desc:"Radius vs RPM limits" }, { title:"Rotating Space Habitats", desc:"O'Neill & Stanford torus" },
+      { title:"Space Stations", desc:"Modular orbital habitats" }, { title:"Solar Energy Systems", desc:"Space solar power" },
+      { title:"Robotic Construction", desc:"Supervised vacuum assembly" }, { title:"Autonomous Factories", desc:"In-space manufacturing" },
+      { title:"Space Mining", desc:"Regolith & asteroid mining" }, { title:"Radiation Shielding", desc:"GCR shielding tradeoffs" },
+      { title:"Water Recycling", desc:"Closed-loop distillation" }, { title:"Oxygen Production", desc:"Electrolysis & Sabatier" },
+      { title:"Food Production", desc:"Hydroponics & LEDs" }, { title:"Space Manufacturing", desc:"Orbital 3D printing" },
+      { title:"Robot Maintenance", desc:"Repair-bot loops" }, { title:"Habitat Management", desc:"Human-supervised control" }
+    ];
+    const DEFAULT_PROPOSALS = [{
+      id:"prop-v1-1", change:"Add Music Studio, 100+ Languages & File Upload (v1.1)", reason:"Global multilingual & creative support on free tier.",
+      benefits:"Live Sur meter, photo/audio/PDF input.", risks:"Attachments use more quota.", estimatedCost:"$0.00 (Free Tier).", testingResults:"Pending founder check.", status:"approved"
+    }];
+    const state = { currentPage:"home", chats:[], activeChatId:null, knowledge:[], proposals:[], settings:{defaultMode:"general",language:"auto"}, usage:{promptTokens:0,outputTokens:0}, isStreaming:false, abortController:null, pendingAttachment:null, mediaRecorder:null, recordedChunks:[], pitchRunning:false, pitchCtx:null, pitchStream:null, pitchRaf:null, lastDetectedSur:"" };
 
-Server AI Engine Status
-Checking server status...
-↻ Re-check Server Status
-Free-First Usage & Cost Transparency
-Aafaq AI uses free-tier Gemini API settings with no automatic paid billing. Free quotas have daily/minute limits and are not unlimited.
+    function loadJson(k,f){ try{const r=localStorage.getItem(k);return r?JSON.parse(r):f;}catch{return f;} }
+    function saveJson(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch{showToast("Storage full.");} }
+    function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+    function formatMessageSafe(t){
+      let h=escapeHtml(t||"").replace(/```([\s\S]*?)```/g,(_,c)=>`<pre><code>${c.trim()}</code></pre>`).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+      h=h.replace(/https:\/\/[^\s<)]+/g,(u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer" style="color:#22d3ee">${u}</a>`);
+      return h.replace(/\n/g,"<br>");
+    }
+    function showToast(m){ const e=document.getElementById("toast"); e.textContent=m; e.classList.remove("hidden"); clearTimeout(showToast._t); showToast._t=setTimeout(()=>e.classList.add("hidden"),2600); }
+    function navigateTo(p){
+      state.currentPage=p; document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+      document.getElementById("page-"+p)?.classList.add("active");
+      document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===p));
+      document.getElementById("moreSheetBackdrop").classList.add("hidden");
+      if(p==="home")renderHome(); if(p==="chat")renderChat(); if(p==="knowledge")renderKnowledge(); if(p==="development")renderProposals(); if(p==="settings")renderSettings();
+    }
+    function createNewChat(mode=state.settings.defaultMode||"general",title="New Conversation"){
+      const c={id:"chat-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),title,mode,updatedAt:Date.now(),messages:[]};
+      state.chats.unshift(c); state.activeChatId=c.id; saveJson(STORAGE_KEYS.chats,state.chats); saveJson(STORAGE_KEYS.activeChatId,c.id); return c;
+    }
+    function getActiveChat(){ let c=state.chats.find(x=>x.id===state.activeChatId); if(!c){c=state.chats[0]||createNewChat(); state.activeChatId=c.id; saveJson(STORAGE_KEYS.activeChatId,c.id);} return c; }
+    function renderHome(){
+      const box=document.getElementById("homeRecentChats"), rec=state.chats.filter(c=>c.messages.length>0).slice(0,4);
+      if(!rec.length){box.innerHTML=`<div class="panel muted">No conversations yet. Tap Start New Chat!</div>`;return;}
+      box.innerHTML=rec.map(c=>`<div class="recent-item" data-open-chat="${escapeHtml(c.id)}"><div><strong>${escapeHtml(c.title)}</strong><div><small>${escapeHtml(c.mode.toUpperCase())} · ${c.messages.length} msgs</small></div></div><span>→</span></div>`).join("");
+      box.querySelectorAll("[data-open-chat]").forEach(e=>e.addEventListener("click",()=>{state.activeChatId=e.dataset.openChat;saveJson(STORAGE_KEYS.activeChatId,state.activeChatId);navigateTo("chat");}));
+    }
+    function renderChat(){
+      const chat=getActiveChat();
+      document.getElementById("activeChatTitle").textContent=chat.title;
+      document.getElementById("chatModeSelect").value=chat.mode||"general";
+      document.getElementById("chatLangSelect").value=state.settings.language||"auto";
+      document.getElementById("knowledgeCountInline").textContent=String(state.knowledge.length);
+      document.getElementById("sessionQuotaInfo").textContent="Free Tier · "+(state.usage.promptTokens+state.usage.outputTokens).toLocaleString()+" tokens";
+      const box=document.getElementById("chatMessages");
+      if(!chat.messages.length){ box.innerHTML=`<div class="msg-row model"><div class="msg-bubble"><strong>Aafaq AI</strong><br>Ask in <strong>any world language</strong>, or attach a file/audio using 📎 / 🔴!</div></div>`; }
+      else {
+        box.innerHTML=chat.messages.map((m,i)=>`<div class="msg-row ${m.role==="user"?"user":"model"}"><div class="msg-bubble ${m.isError?"error-bubble":""}">${m.attachmentName?`<div class="msg-attach-badge">📎 ${escapeHtml(m.attachmentName)}</div><br>`:""}${formatMessageSafe(m.text)}${m.streaming?'<span class="typing-dots"></span>':""}</div>${!m.streaming?`<div class="msg-actions"><button class="msg-action-btn" data-copy="${i}">Copy</button><button class="msg-action-btn" data-spk="${i}">🔊 Listen</button>${m.role!=="user"&&!m.isError?`<button class="msg-action-btn" data-sav="${i}">Save Note</button>`:""}</div>`:""}</div>`).join("");
+        box.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(chat.messages[+b.dataset.copy].text);showToast("Copied.");}catch{showToast("Failed.");}}));
+        box.querySelectorAll("[data-spk]").forEach(b=>b.addEventListener("click",()=>{if(!("speechSynthesis"in window))return showToast("Not supported.");window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(chat.messages[+b.dataset.spk].text.slice(0,1500)));}));
+        box.querySelectorAll("[data-sav]").forEach(b=>b.addEventListener("click",()=>{const m=chat.messages[+b.dataset.sav];state.knowledge.unshift({id:"n-"+Date.now(),title:"Saved: "+chat.title.slice(0,40),tag:"Science & Physics",content:m.text.slice(0,1200)});saveJson(STORAGE_KEYS.knowledge,state.knowledge);showToast("Saved Note.");}));
+      }
+      box.scrollTop=box.scrollHeight;
+      const hl=document.getElementById("chatHistoryList");
+      hl.innerHTML=state.chats.map(c=>`<div class="history-item ${c.id===state.activeChatId?"active":""}"><div class="history-item-title" data-sel="${escapeHtml(c.id)}">${escapeHtml(c.title)}</div><div class="history-item-btns"><button class="btn btn-xs btn-outline" data-ren="${escapeHtml(c.id)}">Rename</button><button class="btn btn-xs btn-danger" data-del="${escapeHtml(c.id)}">Delete</button></div></div>`).join("");
+      hl.querySelectorAll("[data-sel]").forEach(e=>e.addEventListener("click",()=>{state.activeChatId=e.dataset.sel;saveJson(STORAGE_KEYS.activeChatId,state.activeChatId);document.getElementById("chatHistoryDrawer").classList.add("hidden");renderChat();}));
+      hl.querySelectorAll("[data-ren]").forEach(e=>e.addEventListener("click",()=>{const c=state.chats.find(x=>x.id===e.dataset.ren);const n=prompt("Title:",c?.title||"");if(c&&n?.trim()){c.title=n.trim().slice(0,60);saveJson(STORAGE_KEYS.chats,state.chats);renderChat();}}));
+      hl.querySelectorAll("[data-del]").forEach(e=>e.addEventListener("click",()=>{state.chats=state.chats.filter(x=>x.id!==e.dataset.del);if(state.activeChatId===e.dataset.del)state.activeChatId=state.chats[0]?.id||null;saveJson(STORAGE_KEYS.chats,state.chats);renderChat();}));
+    }
+    function setAttachment(a){ state.pendingAttachment=a; const b=document.getElementById("attachPreview"); if(a){document.getElementById("attachNameText").textContent="📎 "+a.name;b.classList.remove("hidden");}else b.classList.add("hidden"); }
+    async function sendMessage(textOver=null,forcedMode=null){
+      if(state.isStreaming)return; const inp=document.getElementById("chatInput"); let txt=(textOver!==null?textOver:inp.value).trim();
+      const att=textOver===null?state.pendingAttachment:null; if(!txt&&att)txt="Please analyze this uploaded file."; if(!txt)return;
+      const chat=getActiveChat(); if(forcedMode)chat.mode=forcedMode;
+      if(!chat.messages.length&&chat.title==="New Conversation")chat.title=txt.slice(0,40);
+      if(chat.messages.at(-1)?.isError)chat.messages.pop();
+      if(textOver===null){inp.value="";inp.style.height="auto";setAttachment(null);}
+      const last=chat.messages.at(-1); if(!last||last.role!=="user"||last.text!==txt||att)chat.messages.push({role:"user",text:txt,attachmentName:att?.name||null});
+      const aiMsg={role:"model",text:"",streaming:true,isError:false}; chat.messages.push(aiMsg); saveJson(STORAGE_KEYS.chats,state.chats);
+      state.isStreaming=true; state.abortController=new AbortController();
+      document.getElementById("stopGenBtn").classList.remove("hidden"); document.getElementById("retryBtn").classList.add("hidden"); document.getElementById("sendBtn").disabled=true; renderChat();
+      const kCtx=document.getElementById("useKnowledgeToggle").checked&&state.knowledge.length?state.knowledge.slice(0,8).map(n=>`[${n.tag}] ${n.title}: ${n.content}`).join("\n"):"";
+      const msgs=chat.messages.slice(0,-1).filter(m=>!m.isError&&m.text.trim()).map(m=>({role:m.role,text:m.text}));
+      try{
+        const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs,mode:chat.mode,language:state.settings.language||"auto",knowledgeContext:kCtx,attachment:att}),signal:state.abortController.signal});
+        if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||"Error "+res.status);}
+        const r=res.body.getReader(), d=new TextDecoder(); let buf="";
+        while(true){
+          const{value,done}=await r.read(); if(done)break; buf+=d.decode(value,{stream:true}); const evts=buf.split("\n\n"); buf=evts.pop()||"";
+          for(const ev of evts){
+            const ln=ev.split("\n").find(l=>l.startsWith("data: ")); if(!ln)continue; const data=JSON.parse(ln.slice(6));
+            if(data.type==="chunk"&&data.text){aiMsg.text+=data.text;renderChat();}
+            else if(data.type==="usage"){state.usage.promptTokens+=data.promptTokens||0;state.usage.outputTokens+=data.outputTokens||0;saveJson(STORAGE_KEYS.usage,state.usage);}
+            else if(data.type==="error")throw new Error(data.message||"AI Error");
+          }
+        }
+        if(!aiMsg.text.trim()){aiMsg.text="No response. Tap Retry.";aiMsg.isError=true;document.getElementById("retryBtn").classList.remove("hidden");}
+      }catch(err){
+        if(err.name==="AbortError")aiMsg.text=(aiMsg.text||"")+"\n[Stopped]";
+        else{aiMsg.text="⚠️ "+(err.message||"Failed");aiMsg.isError=true;document.getElementById("retryBtn").classList.remove("hidden");}
+      }finally{
+        aiMsg.streaming=false;state.isStreaming=false;state.abortController=null;
+        document.getElementById("stopGenBtn").classList.add("hidden");document.getElementById("sendBtn").disabled=false;saveJson(STORAGE_KEYS.chats,state.chats);renderChat();
+      }
+    }
+    const WNOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"], SARGAM=["Sa","Komal Re","Re","Komal Ga","Ga","Ma","Tivra Ma","Pa","Komal Dha","Dha","Komal Ni","Ni"];
+    function autoCorrelate(b,sr){
+      let rms=0; for(let i=0;i<b.length;i++)rms+=b[i]*b[i]; if(Math.sqrt(rms/b.length)<0.015)return -1;
+      let r1=0,r2=b.length-1; for(let i=0;i<b.length/2;i++)if(Math.abs(b[i])<0.2){r1=i;break;} for(let i=1;i<b.length/2;i++)if(Math.abs(b[b.length-i])<0.2){r2=b.length-i;break;}
+      const s=b.slice(r1,r2),c=new Array(s.length).fill(0); for(let i=0;i<s.length;i++)for(let j=0;j<s.length-i;j++)c[i]+=s[j]*s[j+i];
+      let d=0;while(c[d]>c[d+1])d++; let mv=-1,mp=-1; for(let i=d;i<s.length;i++)if(c[i]>mv){mv=c[i];mp=i;}
+      const f=mp>0?sr/mp:-1; return f>=65&&f<=1100?f:-1;
+    }
+    async function togglePitch(){
+      const btn=document.getElementById("togglePitchBtn");
+      if(state.pitchRunning){state.pitchRunning=false;cancelAnimationFrame(state.pitchRaf);state.pitchStream?.getTracks().forEach(t=>t.stop());state.pitchCtx?.close();btn.textContent="🎙️ Start Sur Meter";return;}
+      try{
+        const st=await navigator.mediaDevices.getUserMedia({audio:true}), ctx=new(window.AudioContext||window.webkitAudioContext)(), an=ctx.createAnalyser();
+        an.fftSize=2048; ctx.createMediaStreamSource(st).connect(an); const buf=new Float32Array(2048);
+        state.pitchStream=st;state.pitchCtx=ctx;state.pitchRunning=true;btn.textContent="⏹ Stop Sur Meter";
+        const loop=()=>{
+          if(!state.pitchRunning)return; an.getFloatTimeDomainData(buf); const f=autoCorrelate(buf,ctx.sampleRate);
+          if(f>0){
+            const me=12*Math.log2(f/440)+69,m=Math.round(me),ct=Math.round((me-m)*100),wn=WNOTES[((m%12)+12)%12]+(Math.floor(m/12)-1);
+            const sa=+document.getElementById("saBaseSelect").value||261.63, sg=SARGAM[((Math.round(12*Math.log2(f/sa))%12)+12)%12];
+            document.getElementById("pitchNoteVal").textContent=wn; document.getElementById("pitchSargamVal").textContent="Sur: "+sg;
+            document.getElementById("pitchHzVal").textContent=`${f.toFixed(1)} Hz · ${ct>=0?"+":""}${ct} cents`;
+            state.lastDetectedSur=`${wn} (${sg}, ${f.toFixed(1)} Hz)`;
+          }
+          state.pitchRaf=requestAnimationFrame(loop);
+        }; loop();
+      }catch{showToast("Mic permission denied.");}
+    }
+    function renderKnowledge(){
+      const q=(document.getElementById("knowledgeSearchInput").value||"").toLowerCase(), l=document.getElementById("knowledgeList");
+      const fl=state.knowledge.filter(n=>!q||n.title.toLowerCase().includes(q)||n.content.toLowerCase().includes(q));
+      l.innerHTML=fl.length?fl.map(n=>`<div class="knowledge-card"><span class="tag-pill">${escapeHtml(n.tag)}</span><h4>${escapeHtml(n.title)}</h4><p class="muted">${formatMessageSafe(n.content)}</p><div class="btn-row"><button class="btn btn-xs btn-secondary" data-an="${escapeHtml(n.id)}">Discuss</button><button class="btn btn-xs btn-danger" data-dn="${escapeHtml(n.id)}">Delete</button></div></div>`).join(""):`<p class="muted">No notes yet.</p>`;
+      l.querySelectorAll("[data-an]").forEach(b=>b.addEventListener("click",()=>{const n=state.knowledge.find(x=>x.id===b.dataset.an);createNewChat("research",n.title);navigateTo("chat");sendMessage(n.title+": "+n.content,"research");}));
+      l.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{state.knowledge=state.knowledge.filter(x=>x.id!==b.dataset.dn);saveJson(STORAGE_KEYS.knowledge,state.knowledge);renderKnowledge();}));
+    }
+    function renderProposals(){
+      const c=document.getElementById("proposalsList");
+      c.innerHTML=state.proposals.map(p=>`<div class="proposal-card"><div class="section-header"><strong>${escapeHtml(p.change)}</strong><span>${escapeHtml(p.status.toUpperCase())}</span></div><div class="proposal-field"><strong>Reason:</strong> ${escapeHtml(p.reason)}</div><div class="proposal-field"><strong>Cost:</strong> ${escapeHtml(p.estimatedCost)}</div><div class="proposal-actions"><button class="btn btn-xs btn-success" data-ap="${escapeHtml(p.id)}">✓ Approve</button><button class="btn btn-xs btn-danger" data-rj="${escapeHtml(p.id)}">✕ Reject</button></div></div>`).join("");
+      c.querySelectorAll("[data-ap]").forEach(b=>b.addEventListener("click",()=>{state.proposals.find(x=>x.id===b.dataset.ap).status="approved";saveJson(STORAGE_KEYS.proposals,state.proposals);renderProposals();}));
+      c.querySelectorAll("[data-rj]").forEach(b=>b.addEventListener("click",()=>{state.proposals.find(x=>x.id===b.dataset.rj).status="rejected";saveJson(STORAGE_KEYS.proposals,state.proposals);renderProposals();}));
+    }
+    async function checkServerHealth(){
+      const p=document.getElementById("serverStatusPill"), d=document.getElementById("mobileStatusDot"), b=document.getElementById("limitedModeBanner"), s=document.getElementById("settingsServerBox");
+      try{
+        const data=await (await fetch("/api/health")).json();
+        if(data.aiConfigured){p.textContent="🟢 Gemini Connected";d.className="status-dot connected";b.classList.add("hidden");s.innerHTML="<strong>Connected:</strong> "+escapeHtml(data.message);}
+        else{p.textContent="🟡 Limited Mode";d.className="status-dot limited";b.classList.remove("hidden");s.textContent=data.message;}
+      }catch{p.textContent="🔴 Unreachable";s.textContent="Could not reach /api/health.";}
+    }
+    function renderSettings(){
+      document.getElementById("defaultModeSelect").value=state.settings.defaultMode||"general";
+      document.getElementById("statPromptTokens").textContent=state.usage.promptTokens.toLocaleString();
+      document.getElementById("statOutputTokens").textContent=state.usage.outputTokens.toLocaleString();
+    }
+    function init(){
+      state.chats=loadJson(STORAGE_KEYS.chats,[]); state.activeChatId=loadJson(STORAGE_KEYS.activeChatId,null);
+      state.knowledge=loadJson(STORAGE_KEYS.knowledge,[]); state.proposals=loadJson(STORAGE_KEYS.proposals,DEFAULT_PROPOSALS);
+      state.settings=loadJson(STORAGE_KEYS.settings,{defaultMode:"general",language:"auto"}); state.usage=loadJson(STORAGE_KEYS.usage,{promptTokens:0,outputTokens:0});
+      document.querySelectorAll("[data-nav],[data-nav-trigger]").forEach(e=>e.addEventListener("click",()=>navigateTo(e.dataset.nav||e.dataset.navTrigger)));
+      document.getElementById("openSettingsBtn").addEventListener("click",()=>navigateTo("settings"));
+      document.getElementById("openMoreMenuBtn").addEventListener("click",()=>document.getElementById("moreSheetBackdrop").classList.remove("hidden"));
+      document.getElementById("closeMoreMenuBtn").addEventListener("click",()=>document.getElementById("moreSheetBackdrop").classList.add("hidden"));
+      document.getElementById("homeStartChatBtn").addEventListener("click",()=>{createNewChat(state.settings.defaultMode);navigateTo("chat");});
+      document.getElementById("homeRoboticsBtn").addEventListener("click",()=>{createNewChat("civilization","Robotics");navigateTo("chat");sendMessage("Explain robotics engineering stages for extreme environments.","civilization");});
+      document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();sendMessage();});
+      const ci=document.getElementById("chatInput");
+      ci.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
+      document.getElementById("clearInputBtn").addEventListener("click",()=>{ci.value="";});
+      document.getElementById("stopGenBtn").addEventListener("click",()=>state.abortController?.abort());
+      document.getElementById("retryBtn").addEventListener("click",()=>{const u=[...getActiveChat().messages].reverse().find(m=>m.role==="user");if(u)sendMessage(u.text);});
+      document.getElementById("chatModeSelect").addEventListener("change",e=>{getActiveChat().mode=e.target.value;saveJson(STORAGE_KEYS.chats,state.chats);});
+      document.getElementById("chatLangSelect").addEventListener("change",e=>{state.settings.language=e.target.value;saveJson(STORAGE_KEYS.settings,state.settings);});
+      document.getElementById("newChatBtn").addEventListener("click",()=>{createNewChat(state.settings.defaultMode);renderChat();});
+      document.getElementById("clearChatBtn").addEventListener("click",()=>{getActiveChat().messages=[];saveJson(STORAGE_KEYS.chats,state.chats);renderChat();});
+      document.getElementById("exportChatBtn").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(getActiveChat(),null,2)],{type:"application/json"}));a.download="aafaq_chat.json";a.click();});
+      document.getElementById("toggleHistoryBtn").addEventListener("click",()=>document.getElementById("chatHistoryDrawer").classList.toggle("hidden"));
+      document.getElementById("closeHistoryBtn").addEventListener("click",()=>document.getElementById("chatHistoryDrawer").classList.add("hidden"));
+      document.getElementById("clearAllChatsBtn").addEventListener("click",()=>{if(confirm("Delete all?")){state.chats=[];createNewChat();renderChat();}});
 
-Session Prompt Tokens
-0
-Session Output Tokens
-0
-Actual Spend (Free Tier)
-$0.00
-Theoretical pay-as-you-go reference (if billing were ever enabled manually): ~$0.0000
+      const fi=document.getElementById("chatFileInput");
+      document.getElementById("attachFileBtn").addEventListener("click",()=>fi.click());
+      document.getElementById("removeAttachBtn").addEventListener("click",()=>setAttachment(null));
+      fi.addEventListener("change",()=>{const f=fi.files?.[0];fi.value="";if(!f)return;if(f.size>2500000)return showToast("Max 2.5 MB.");const r=new FileReader();r.onload=()=>{setAttachment({name:f.name,mimeType:f.type||"application/octet-stream",data:String(r.result).split(",")[1]});showToast("Attached: "+f.name);};r.readAsDataURL(f);});
 
-Preferences & Local Data
-Default Chat Mode 
-General Assistant
-Storage Notice: Conversations, Knowledge notes, and Permission logs are stored locally in your browser (localStorage). They do not sync across devices and will be lost if you clear browser data.
+      const rb=document.getElementById("recordAudioBtn");
+      rb.addEventListener("click",async()=>{
+        if(state.mediaRecorder?.state==="recording"){state.mediaRecorder.stop();rb.classList.remove("recording");return;}
+        try{
+          const st=await navigator.mediaDevices.getUserMedia({audio:true}), rec=new MediaRecorder(st); state.recordedChunks=[];
+          rec.ondataavailable=e=>{if(e.data.size>0)state.recordedChunks.push(e.data);};
+          rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(state.recordedChunks,{type:rec.mimeType||"audio/webm"});if(b.size>2500000)return showToast("Too long.");const r=new FileReader();r.onload=()=>{setAttachment({name:"voice_clip.webm",mimeType:(rec.mimeType||"audio/webm").split(";")[0],data:String(r.result).split(",")[1]});showToast("Clip ready! Tap Send.");};r.readAsDataURL(b);};
+          state.mediaRecorder=rec;rec.start();rb.classList.add("recording");showToast("Recording... tap 🔴 to stop.");
+        }catch{showToast("Mic unavailable.");}
+      });
 
-Export All Local Data (.json) Clear All Local Data
-Privacy & Security
-API secrets are stored strictly on the server—never in browser code.
-Do not share passwords, personal IDs, or private API keys in chat messages.
-Planned features not yet active: Cloud Account Sync Coming Later, PDF Upload Analysis Coming Later.
-ℹ️ About Aafaq AI
-Version 1.0 · Intelligence Beyond Horizons.
+      const vb=document.getElementById("voiceInputBtn"), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){vb.style.opacity="0.45";vb.addEventListener("click",()=>showToast("Use 🔴 to record voice.")); }
+      else{const r=new SR();r.onresult=e=>{ci.value=(ci.value+" "+(e.results?.[0]?.[0]?.transcript||"")).trim();};vb.addEventListener("click",()=>{try{r.start();showToast("Listening...");}catch{}});}
 
-Mission & Long-Term Vision
-Aafaq AI aims to become an advanced intelligent assistant helping humanity with knowledge, scientific research, engineering, robotics, technology, problem-solving, and eventually space exploration.
+      document.getElementById("togglePitchBtn").addEventListener("click",togglePitch);
+      document.getElementById("sendPitchToAiBtn").addEventListener("click",()=>{createNewChat("music","Sur Practice");navigateTo("chat");sendMessage("My live meter showed "+(state.lastDetectedSur||"Sargam practice")+". Tips?","music");});
+      document.getElementById("launchLyricsBtn").addEventListener("click",()=>{const v=document.getElementById("lyricsTopicInput").value.trim();if(!v)return;document.getElementById("lyricsTopicInput").value="";createNewChat("music","Lyrics");navigateTo("chat");sendMessage(v,"music");});
+      document.getElementById("musicStartersGrid").innerHTML=MUSIC_STARTERS.map((t,i)=>`<button class="topic-chip-btn" data-ms="${i}"><span>${escapeHtml(t.title)}</span><small>Music Studio</small></button>`).join("");
+      document.querySelectorAll("[data-ms]").forEach(b=>b.addEventListener("click",()=>{const x=MUSIC_STARTERS[+b.dataset.ms];createNewChat("music",x.title);navigateTo("chat");sendMessage(x.prompt,"music");}));
 
-Its long-term vision is a human-governed intelligent system capable of helping humans design, research, develop, and manage complex technologies responsibly.
+      document.getElementById("researchTopicsGrid").innerHTML=RESEARCH_STARTERS.map((t,i)=>`<button class="topic-chip-btn" data-rs="${i}"><span>${escapeHtml(t.title)}</span><small>8-step</small></button>`).join("");
+      document.querySelectorAll("[data-rs]").forEach(b=>b.addEventListener("click",()=>{const x=RESEARCH_STARTERS[+b.dataset.rs];createNewChat("research",x.title);navigateTo("chat");sendMessage(x.prompt,"research");}));
+      document.getElementById("launchResearchBtn").addEventListener("click",()=>{const f=document.getElementById("researchFieldSelect").value,p=document.getElementById("researchProblemInput").value.trim();if(!p)return;document.getElementById("researchProblemInput").value="";createNewChat("research",f);navigateTo("chat");sendMessage(f+": "+p,"research");});
 
-Honest Capabilities Today (v1.0)
-Connects securely to Google Gemini models via a server backend when configured.
-Supports English, Urdu, Roman Urdu, and Hindi.
-Provides structured scientific reasoning and space habitat planning modes.
-Does not possess consciousness, superintelligence, or self-modifying autonomy.
-🏠Home 💬Chat 🔬Research 📚Library ☰More
-Explore Aafaq AI
-🛰️ Future Civilization Research 🛡️ AI Development & Permissions ⚙️ Settings & Quota ℹ️ About Aafaq AI
-Close
+      document.getElementById("civilizationTopicsGrid").innerHTML=CIVILIZATION_TOPICS.map((t,i)=>`<button class="topic-chip-btn" data-cv="${i}"><span>${escapeHtml(t.title)}</span><small>${escapeHtml(t.desc)}</small></button>`).join("");
+      document.querySelectorAll("[data-cv]").forEach(b=>b.addEventListener("click",()=>{const x=CIVILIZATION_TOPICS[+b.dataset.cv];createNewChat("civilization",x.title);navigateTo("chat");sendMessage("Research "+x.title+" in realistic space engineering stages.","civilization");}));
+
+      document.getElementById("saveNoteBtn").addEventListener("click",()=>{const t=document.getElementById("noteTitleInput").value.trim(),c=document.getElementById("noteContentInput").value.trim();if(!t||!c)return;state.knowledge.unshift({id:"n-"+Date.now(),title:t,tag:document.getElementById("noteTagSelect").value,content:c});saveJson(STORAGE_KEYS.knowledge,state.knowledge);document.getElementById("noteTitleInput").value="";document.getElementById("noteContentInput").value="";renderKnowledge();showToast("Saved.");});
+      document.getElementById("knowledgeSearchInput").addEventListener("input",renderKnowledge);
+      document.getElementById("analyzeKnowledgeBtn").addEventListener("click",()=>{if(!state.knowledge.length)return;createNewChat("research","Knowledge");navigateTo("chat");sendMessage(state.knowledge.slice(0,5).map(n=>n.title+": "+n.content).join("\n"),"research");});
+      document.getElementById("draftProposalAiBtn").addEventListener("click",()=>{createNewChat("development","Proposal");navigateTo("chat");sendMessage("Suggest one $0 v1.2 improvement with benefits, risks, and testing.","development");});
+      document.getElementById("recheckHealthBtn").addEventListener("click",checkServerHealth);
+      document.getElementById("defaultModeSelect").addEventListener("change",e=>{state.settings.defaultMode=e.target.value;saveJson(STORAGE_KEYS.settings,state.settings);});
+      document.getElementById("exportAllDataBtn").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));a.download="aafaq-backup.json";a.click();});
+      document.getElementById("wipeLocalDataBtn").addEventListener("click",()=>{if(confirm("Erase all?")){Object.values(STORAGE_KEYS).forEach(k=>localStorage.removeItem(k));location.reload();}});
+      renderHome(); checkServerHealth();
+    }
+    init();
+  </script>
+</body>
+</html>
